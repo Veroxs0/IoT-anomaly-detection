@@ -1,0 +1,13 @@
+# Python caches and local runtime files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local virtual environment
+.p7env/
+
+# Local dashboard/runtime state
+dashboard_state.json
+
+# Generated edge-run output (keep the folder itself and its README if added)
+edge_sim_out/raw/

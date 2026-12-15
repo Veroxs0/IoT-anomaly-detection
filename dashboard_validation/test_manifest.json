@@ -1,0 +1,123 @@
+{
+  "test_id": "D_edge_laptop_sim",
+  "finished_at": "2026-12-15 19:31:34",
+  "runtime_minutes": 0.4,
+  "overall_pass": true,
+  "n_checks": 13,
+  "n_failed": 0,
+  "n_warned": 3,
+  "checks": [
+    {
+      "name": "limiter_cores_pinned_to_1",
+      "passed": true,
+      "severity": "fail",
+      "detail": "allowed [0, 1, 2, 3, 4, 5, 6, 7] -> pinned [0]"
+    },
+    {
+      "name": "limiter_ram_cap_kills_hog",
+      "passed": true,
+      "severity": "fail",
+      "detail": "status OOM_KILLED_BY_RAM_CAP, peak 126 MB under a 120 MB cap (watchdog polls every 20 ms, so a small overshoot is normal)"
+    },
+    {
+      "name": "limiter_ram_cap_lets_small_job_run",
+      "passed": true,
+      "severity": "fail",
+      "detail": "status ok, peak 76 MB"
+    },
+    {
+      "name": "limiter_cpu_share_0.5",
+      "passed": false,
+      "severity": "warn",
+      "detail": "requested 0.50, achieved 0.015 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_cpu_share_0.2",
+      "passed": false,
+      "severity": "warn",
+      "detail": "requested 0.20, achieved 0.861 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_cpu_share_0.1",
+      "passed": false,
+      "severity": "warn",
+      "detail": "requested 0.10, achieved 0.917 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_thread_env_passed",
+      "passed": true,
+      "severity": "fail",
+      "detail": "2 2"
+    },
+    {
+      "name": "c_compiler_and_build",
+      "passed": true,
+      "severity": "fail",
+      "detail": "C:\\Users\\badl0\\OneDrive\\Desktop\\IoT anomaly detection\\.p7env\\Scripts\\python.exe -m ziglang cc"
+    },
+    {
+      "name": "c_parity_clean_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 8.03e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_5pct_missing_cells_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max diff 6.90e-06, agreement 1.00000"
+    },
+    {
+      "name": "c_parity_clean_hgb_small_50x31_noIAT",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 1.41e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_clean_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 1.04e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_5pct_missing_cells_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max diff 1.04e-06, agreement 1.00000"
+    }
+  ],
+  "info": {
+    "machine": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.14",
+      "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+      "logical_cpus": 8,
+      "ram_gb": 23.8,
+      "affinity_supported": true
+    },
+    "args": {
+      "command": "selftest",
+      "profile": "pi4_like",
+      "engines": [
+        "c",
+        "sklearn"
+      ],
+      "cores": null,
+      "threads": null,
+      "ram_mb": null,
+      "slowdown": 1.0,
+      "rate": 500,
+      "n_c": 2000,
+      "n_sk": 600,
+      "testset": "C:\\Users\\badl0\\OneDrive\\Desktop\\IoT anomaly detection\\edge_testset",
+      "v13_dir": null,
+      "v13_zip": null,
+      "out": "dashboard_validation"
+    },
+    "c_compiler": "C:\\Users\\badl0\\OneDrive\\Desktop\\IoT anomaly detection\\.p7env\\Scripts\\python.exe -m ziglang cc",
+    "sklearn_version": "1.6.1",
+    "throttle_achieved_0.5": 0.01465177524307887,
+    "throttle_achieved_0.2": 0.8614461225573352,
+    "throttle_achieved_0.1": 0.9173181499622514
+  }
+}

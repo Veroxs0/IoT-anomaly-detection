@@ -1,0 +1,189 @@
+{
+  "test_id": "D_edge_laptop_sim",
+  "finished_at": "2026-12-12 15:35:55",
+  "runtime_minutes": 10.16,
+  "overall_pass": true,
+  "n_checks": 24,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "limiter_cores_pinned_to_1",
+      "passed": true,
+      "severity": "fail",
+      "detail": "allowed [0, 1] -> pinned [0]"
+    },
+    {
+      "name": "limiter_ram_cap_kills_hog",
+      "passed": true,
+      "severity": "fail",
+      "detail": "status OOM_KILLED_BY_RAM_CAP, peak 121 MB under a 120 MB cap (watchdog polls every 20 ms, so a small overshoot is normal)"
+    },
+    {
+      "name": "limiter_ram_cap_lets_small_job_run",
+      "passed": true,
+      "severity": "fail",
+      "detail": "status ok, peak 61 MB"
+    },
+    {
+      "name": "limiter_cpu_share_0.5",
+      "passed": true,
+      "severity": "fail",
+      "detail": "requested 0.50, achieved 0.514 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_cpu_share_0.2",
+      "passed": true,
+      "severity": "fail",
+      "detail": "requested 0.20, achieved 0.235 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_cpu_share_0.1",
+      "passed": true,
+      "severity": "fail",
+      "detail": "requested 0.10, achieved 0.111 (measured from process CPU time / wall time)"
+    },
+    {
+      "name": "limiter_thread_env_passed",
+      "passed": true,
+      "severity": "fail",
+      "detail": "2 2"
+    },
+    {
+      "name": "c_compiler_and_build",
+      "passed": true,
+      "severity": "fail",
+      "detail": "gcc"
+    },
+    {
+      "name": "c_parity_clean_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 8.03e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_5pct_missing_cells_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max diff 6.90e-06, agreement 1.00000"
+    },
+    {
+      "name": "c_parity_clean_hgb_small_50x31_noIAT",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 1.41e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_clean_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max |C - sklearn| = 1.04e-06, alert agreement 1.00000 on 3000 rows"
+    },
+    {
+      "name": "c_parity_5pct_missing_cells_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max diff 1.04e-06, agreement 1.00000"
+    },
+    {
+      "name": "esp32_static_fit_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 221 KB of 1172 KB; RAM 216 B of 300 KB budget"
+    },
+    {
+      "name": "esp32_static_fit_hgb_small_50x31_noIAT",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 28 KB of 1172 KB; RAM 200 B of 300 KB budget"
+    },
+    {
+      "name": "esp32_static_fit_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 7 KB of 1172 KB; RAM 216 B of 300 KB budget"
+    },
+    {
+      "name": "all_runs_finished_or_hit_the_ram_cap",
+      "passed": true,
+      "severity": "fail",
+      "detail": "statuses: {'ok': 68}"
+    },
+    {
+      "name": "c_runs_match_sklearn",
+      "passed": true,
+      "severity": "fail",
+      "detail": "every C run reproduces the sklearn alerts"
+    },
+    {
+      "name": "sklearn_runs_match_reference",
+      "passed": true,
+      "severity": "fail",
+      "detail": "worst score diff 7.63e-05"
+    },
+    {
+      "name": "thread_cap_respected_in_python_engine",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max threads seen 2"
+    },
+    {
+      "name": "core_pinning_seen_by_the_worker",
+      "passed": true,
+      "severity": "fail",
+      "detail": "worker read its own affinity back"
+    },
+    {
+      "name": "no_finished_run_exceeded_its_ram_cap",
+      "passed": true,
+      "severity": "fail",
+      "detail": "42 capped runs"
+    },
+    {
+      "name": "laptop_1thread_close_to_earlier_server_Test_D",
+      "passed": true,
+      "severity": "warn",
+      "detail": "ratio this machine / Test D per-flow time: Logistic 0.77x, Random 0.70x, HistGradientBoosting 0.61x, Isolation 0.59x, MLP 0.60x"
+    },
+    {
+      "name": "some_run_for_each_requested_profile",
+      "passed": true,
+      "severity": "fail",
+      "detail": "['esp32_like', 'laptop_1thread', 'laptop_full', 'pi3_like', 'pi4_like', 'pi_zero2_like']"
+    }
+  ],
+  "info": {
+    "machine": {
+      "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+      "logical_cpus": 2,
+      "ram_gb": 7.8,
+      "affinity_supported": true
+    },
+    "args": {
+      "command": "all",
+      "profile": "pi4_like",
+      "engines": [
+        "c",
+        "sklearn"
+      ],
+      "cores": null,
+      "threads": null,
+      "ram_mb": null,
+      "slowdown": 1.0,
+      "rate": 500,
+      "n_c": 2000,
+      "n_sk": 600,
+      "testset": "/home/claude/work/pkg/edge_testset",
+      "v13_dir": null,
+      "v13_zip": null,
+      "out": "/home/claude/work/final"
+    },
+    "c_compiler": "gcc",
+    "sklearn_version": "1.6.1",
+    "throttle_achieved_0.5": 0.5140873959724156,
+    "throttle_achieved_0.2": 0.23509472814545776,
+    "throttle_achieved_0.1": 0.11119304069502574
+  }
+}

@@ -1,0 +1,4 @@
+model,flash_bytes_measured_or_formula,flash_bytes_formula,ram_static_plus_stack_bytes,stack_bytes,flash_pct_of_1.2MB_partition,ram_pct_of_300KB_budget,fits_esp32,method
+hgb_selected_200x63_all46,226131,225662,216,208,18.8,0.07,True,"`size -A` on the compiled object (-Os, host architecture: code size differs on Xtensa, tables do not)"
+hgb_small_50x31_noIAT,28298,27806,200,192,2.4,0.07,True,"`size -A` on the compiled object (-Os, host architecture: code size differs on Xtensa, tables do not)"
+hgb_tiny_25x15_all46,7312,6837,216,208,0.6,0.07,True,"`size -A` on the compiled object (-Os, host architecture: code size differs on Xtensa, tables do not)"
