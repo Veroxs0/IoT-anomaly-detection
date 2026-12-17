@@ -1,0 +1,83 @@
+{
+  "test_id": "D_edge_laptop_sim",
+  "finished_at": "2026-12-17 08:15:29",
+  "runtime_minutes": 0.32,
+  "overall_pass": true,
+  "n_checks": 7,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "esp32_static_fit_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 0 KB of 1172 KB; RAM 188 B of 300 KB budget"
+    },
+    {
+      "name": "esp32_static_fit_hgb_small_50x31_noIAT",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 0 KB of 1172 KB; RAM 188 B of 300 KB budget"
+    },
+    {
+      "name": "esp32_static_fit_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "flash 0 KB of 1172 KB; RAM 188 B of 300 KB budget"
+    },
+    {
+      "name": "all_runs_finished_or_hit_the_ram_cap",
+      "passed": true,
+      "severity": "fail",
+      "detail": "statuses: {'ok': 3}"
+    },
+    {
+      "name": "c_runs_match_sklearn",
+      "passed": true,
+      "severity": "fail",
+      "detail": "every C run reproduces the sklearn alerts"
+    },
+    {
+      "name": "no_finished_run_exceeded_its_ram_cap",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0 capped runs"
+    },
+    {
+      "name": "some_run_for_each_requested_profile",
+      "passed": true,
+      "severity": "fail",
+      "detail": "['laptop_full']"
+    }
+  ],
+  "info": {
+    "machine": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.1",
+      "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "logical_cpus": 8,
+      "ram_gb": 15.7,
+      "affinity_supported": true
+    },
+    "args": {
+      "command": "run",
+      "profile": "laptop_full",
+      "engines": [
+        "c"
+      ],
+      "cores": null,
+      "threads": null,
+      "ram_mb": null,
+      "slowdown": 1.0,
+      "rate": 500.0,
+      "n_c": 1000,
+      "n_sk": 600,
+      "testset": "D:\\SUT\\Network\\Project\\My work\\FINAL\\FINA FINAL\\FINAL FINAL FINAL\\Githb\\IoT-anomaly-detection\\data\\edge_testset",
+      "v13_dir": null,
+      "v13_zip": null,
+      "out": "D:\\SUT\\Network\\Project\\My work\\FINAL\\FINA FINAL\\FINAL FINAL FINAL\\Githb\\IoT-anomaly-detection\\results\\edge\\latest"
+    },
+    "c_compiler": "gcc",
+    "sklearn_version": "1.6.1"
+  }
+}

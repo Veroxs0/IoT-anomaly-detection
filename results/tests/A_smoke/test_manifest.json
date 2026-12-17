@@ -1,0 +1,259 @@
+{
+  "test_id": "A_smoke",
+  "finished_at": "2026-12-12 07:16:06",
+  "runtime_minutes": 5.72,
+  "overall_pass": true,
+  "n_checks": 37,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "lightgbm_importable",
+      "passed": true,
+      "severity": "fail",
+      "detail": "4.6.0"
+    },
+    {
+      "name": "shap_importable",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.50.0"
+    },
+    {
+      "name": "v13_zip_extracted",
+      "passed": true,
+      "severity": "fail",
+      "detail": "57 files"
+    },
+    {
+      "name": "feature_count_is_46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "46"
+    },
+    {
+      "name": "selected_model_is_HGB",
+      "passed": true,
+      "severity": "fail",
+      "detail": "HistGradientBoosting"
+    },
+    {
+      "name": "archive_versions_match_runtime",
+      "passed": true,
+      "severity": "fail",
+      "detail": "archive sklearn=1.6.1 datasets=4.8.5"
+    },
+    {
+      "name": "thresholds_for_all_10_models",
+      "passed": true,
+      "severity": "fail",
+      "detail": "[]"
+    },
+    {
+      "name": "load_Logistic Regression",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / Logistic Regression | C=1.0"
+    },
+    {
+      "name": "load_Random Forest",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / Random Forest | depth=22"
+    },
+    {
+      "name": "load_Extra Trees",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / Extra Trees | depth=22"
+    },
+    {
+      "name": "load_HistGradientBoosting",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / HistGradientBoosting | lr=0.05 leaves=63"
+    },
+    {
+      "name": "load_LightGBM",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / LightGBM | leaves=63"
+    },
+    {
+      "name": "load_MLPClassifier",
+      "passed": true,
+      "severity": "fail",
+      "detail": "probability / MLPClassifier | hidden=(128, 64)"
+    },
+    {
+      "name": "load_Isolation Forest",
+      "passed": true,
+      "severity": "fail",
+      "detail": "anomaly / Isolation Forest | max_samples=4096"
+    },
+    {
+      "name": "load_anomaly",
+      "passed": true,
+      "severity": "fail",
+      "detail": "anomaly / One-Class SVM | nu=0.05"
+    },
+    {
+      "name": "load_MLP Autoencoder",
+      "passed": true,
+      "severity": "fail",
+      "detail": "reconstruction / MLP Autoencoder | alpha=0.001"
+    },
+    {
+      "name": "load_Hybrid",
+      "passed": true,
+      "severity": "fail",
+      "detail": "hybrid / Hybrid | weight=0.9"
+    },
+    {
+      "name": "hf_pinned_revision_reachable",
+      "passed": true,
+      "severity": "fail",
+      "detail": "sha=bc3fc53b0537cf558f404cf379434b925d14233a"
+    },
+    {
+      "name": "source_has_all_46_features_and_label_columns",
+      "passed": true,
+      "severity": "fail",
+      "detail": "missing=[]"
+    },
+    {
+      "name": "streamed_8000_rows",
+      "passed": true,
+      "severity": "fail",
+      "detail": "8000 rows in 36.2s"
+    },
+    {
+      "name": "clean_batch_keeps_most_rows",
+      "passed": true,
+      "severity": "fail",
+      "detail": "8000/8000"
+    },
+    {
+      "name": "sample_has_both_classes",
+      "passed": true,
+      "severity": "warn",
+      "detail": "{'DDoS': 5799, 'DoS': 1398, 'Mirai': 500, 'Benign': 172, 'Spoofing': 78, 'Recon': 44, 'Web-based': 7, 'BruteForce': 2}"
+    },
+    {
+      "name": "sample_has_mirai_in_validation",
+      "passed": true,
+      "severity": "warn",
+      "detail": "{'DDoS': 5799, 'DoS': 1398, 'Mirai': 500, 'Benign': 172, 'Spoofing': 78, 'Recon': 44, 'Web-based': 7, 'BruteForce': 2}"
+    },
+    {
+      "name": "features_are_float32_and_mostly_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "finite share=1.0000"
+    },
+    {
+      "name": "score_Logistic Regression_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9965"
+    },
+    {
+      "name": "score_Random Forest_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9997"
+    },
+    {
+      "name": "score_Extra Trees_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9995"
+    },
+    {
+      "name": "score_HistGradientBoosting_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9998"
+    },
+    {
+      "name": "score_LightGBM_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9997"
+    },
+    {
+      "name": "score_MLPClassifier_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9991"
+    },
+    {
+      "name": "score_Isolation Forest_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9968"
+    },
+    {
+      "name": "score_anomaly_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9909"
+    },
+    {
+      "name": "score_MLP Autoencoder_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9870"
+    },
+    {
+      "name": "score_Hybrid_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": "auc=0.9998"
+    },
+    {
+      "name": "hgb_auc_above_0.95_on_sample",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.9998  (V13 reported grouped-CV ROC-AUC 0.992; a low value means the data pipeline differs from V13)"
+    },
+    {
+      "name": "hgb_benign_fpr_below_5pct",
+      "passed": true,
+      "severity": "warn",
+      "detail": "0.0174 (V13 validation FPR \u2248 0.0099)"
+    },
+    {
+      "name": "shap_additivity_ok",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max error 9.11e-09"
+    }
+  ],
+  "info": {
+    "python": "3.13.18",
+    "sklearn": "1.6.1",
+    "datasets": "4.8.5",
+    "cpu_count": 2,
+    "ram_total_gb": 12.67,
+    "ram_available_gb": 11.03,
+    "disk_free_gb": 107.6,
+    "source_column_count": 50,
+    "stream_rows_per_second_incl_buffer_fill": 220.8,
+    "rough_minutes_for_1M_row_scan_at_this_speed": 75.5,
+    "sample_family_counts": {
+      "DDoS": 5799,
+      "DoS": 1398,
+      "Mirai": 500,
+      "Benign": 172,
+      "Spoofing": 78,
+      "Recon": 44,
+      "Web-based": 7,
+      "BruteForce": 2
+    },
+    "hgb_benign_alert_rate_on_sample": 0.0174,
+    "hgb_attack_alert_rate_on_sample": 0.9967,
+    "shap_seconds_for_12_rows_30_background": 0.3,
+    "shap_transformed_feature_width": 39
+  }
+}

@@ -1,0 +1,7 @@
+algorithm,condition,macro_attack_recall,unweighted_benign_fpr,macro_weighted_ap,fixed_test_threshold
+HistGradientBoosting,clean_sample,0.9054161940368309,0.0,0.995543431356628,0.6609733700752258
+HistGradientBoosting,5%_feature_cells_set_to_NaN,0.9008520796796741,0.072,0.9800128052745394,0.6609733700752258
+HistGradientBoosting,5%_multiplicative_gaussian_noise,0.9171923147533391,0.54,0.8394570130583942,0.6609733700752258
+Isolation Forest,clean_sample,0.5880335074761305,0.016,0.917903735967559,0.05526091530919075
+Isolation Forest,5%_feature_cells_set_to_NaN,0.5763766794556661,0.02,0.9112469398675211,0.05526091530919075
+Isolation Forest,5%_multiplicative_gaussian_noise,0.5982247488003234,0.024,0.9094146240997278,0.05526091530919075

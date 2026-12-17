@@ -1,0 +1,206 @@
+{
+  "test_id": "A2_cache",
+  "finished_at": "2026-12-12 08:20:42",
+  "runtime_minutes": 46.6,
+  "overall_pass": true,
+  "n_checks": 30,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "feature_count_is_46",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "TRAIN_observed_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "rows_emitted=1,000,000"
+    },
+    {
+      "name": "TRAIN_retained_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "retained=50,693"
+    },
+    {
+      "name": "TRAIN_rows_emitted_equals_scan_limit",
+      "passed": true,
+      "severity": "fail",
+      "detail": "1000000"
+    },
+    {
+      "name": "TRAIN_has_no_mirai",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "TEST_observed_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "rows_emitted=600,000"
+    },
+    {
+      "name": "TEST_retained_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "retained=33,643"
+    },
+    {
+      "name": "TEST_rows_emitted_equals_scan_limit",
+      "passed": true,
+      "severity": "fail",
+      "detail": "600000"
+    },
+    {
+      "name": "TEST_has_no_mirai",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "VALIDATION_observed_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "rows_emitted=600,000"
+    },
+    {
+      "name": "VALIDATION_retained_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "retained=35,310"
+    },
+    {
+      "name": "VALIDATION_rows_emitted_equals_scan_limit",
+      "passed": true,
+      "severity": "fail",
+      "detail": "600000"
+    },
+    {
+      "name": "train_pool_rows_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "50693 vs 50693"
+    },
+    {
+      "name": "balanced_train_rows_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "50693 vs 50693"
+    },
+    {
+      "name": "test_rows_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "33643 vs 33643"
+    },
+    {
+      "name": "primary_validation_rows_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "26482 vs 26482"
+    },
+    {
+      "name": "sealed_rows_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "8828 vs 8828"
+    },
+    {
+      "name": "primary_validation_fine_label_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "balanced_train_benign_share_matches_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.493165"
+    },
+    {
+      "name": "reproduces_v13_validation_Logistic Regression",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.686253 vs 0.686253; FPR 0.010491 vs 0.010491"
+    },
+    {
+      "name": "reproduces_v13_validation_Random Forest",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.918365 vs 0.918365; FPR 0.010491 vs 0.010491"
+    },
+    {
+      "name": "reproduces_v13_validation_Extra Trees",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.865322 vs 0.865322; FPR 0.007892 vs 0.007892"
+    },
+    {
+      "name": "reproduces_v13_validation_HistGradientBoosting",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.905358 vs 0.905358; FPR 0.009913 vs 0.009913"
+    },
+    {
+      "name": "reproduces_v13_validation_LightGBM",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.911004 vs 0.911004; FPR 0.008951 vs 0.008951"
+    },
+    {
+      "name": "reproduces_v13_validation_MLPClassifier",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.801107 vs 0.801107; FPR 0.011357 vs 0.011357"
+    },
+    {
+      "name": "reproduces_v13_validation_Isolation Forest",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.587384 vs 0.587384; FPR 0.010106 vs 0.010106"
+    },
+    {
+      "name": "reproduces_v13_validation_anomaly",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.541146 vs 0.541146; FPR 0.012127 vs 0.012127"
+    },
+    {
+      "name": "reproduces_v13_validation_MLP Autoencoder",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.443877 vs 0.443877; FPR 0.010972 vs 0.010972"
+    },
+    {
+      "name": "reproduces_v13_validation_Hybrid",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.904999 vs 0.904999; FPR 0.009721 vs 0.009721"
+    },
+    {
+      "name": "hgb_threshold_rederived_from_test_matches_frozen",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.66097337 vs 0.66097337"
+    }
+  ],
+  "info": {
+    "pinned_revision": "bc3fc53b0537cf558f404cf379434b925d14233a",
+    "TRAIN_scan_minutes": 8.62,
+    "TEST_scan_minutes": 5.21,
+    "VALIDATION_scan_minutes": 21.63,
+    "scoring_all_models_primary_validation_seconds": 10.8,
+    "cache_rows": {
+      "train_pool": 50693,
+      "train_balanced": 50693,
+      "test": 33643,
+      "val_primary": 26482,
+      "val_sealed_unused": 8828
+    },
+    "cache_dir": "/content/drive/MyDrive/p7_v16_cache"
+  }
+}

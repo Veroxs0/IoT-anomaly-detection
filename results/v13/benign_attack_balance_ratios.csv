@@ -1,0 +1,11 @@
+partition,stage,benign_rows,attack_rows,total_rows,benign_share,attack_share,note
+TRAIN,scan_observed,25052,974948,1000000,0.025052,0.974948,
+TRAIN,retained_reservoir,25000,25693,50693,0.4931647367486635,0.5068352632513364,
+TRAIN,CV_sample,8000,14004,22004,0.36357025995273584,0.6364297400472642,Sample drawn only from balanced TRAIN.
+TEST,scan_observed,14764,585236,600000,0.024606666666666666,0.9753933333333333,
+TEST,retained_reservoir,14764,18879,33643,0.43884314716285705,0.5611568528371429,
+TEST,CV_sample,0,0,0,,,Not applicable: all CV is TRAIN-only.
+VALIDATION,scan_observed,13854,586146,600000,0.02309,0.97691,
+VALIDATION,retained_reservoir,13854,21456,35310,0.3923534409515718,0.6076465590484282,
+VALIDATION,CV_sample,0,0,0,,,Not applicable: all CV is TRAIN-only.
+TRAIN,balanced_training,25000,25693,50693,0.4931647367486635,0.5068352632513364,All retained benign reservoir rows plus evenly sampled retained attack fine labels.

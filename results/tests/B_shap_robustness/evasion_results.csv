@@ -1,0 +1,61 @@
+model,top_k_features_modified,alpha_toward_benign_median,features,macro_attack_recall,benign_fpr,macro_weighted_ap
+HistGradientBoosting,3,0.0,"IAT, rst_count, flow_duration",0.9053578326451363,0.009913378248315688,0.9944742274347765
+HistGradientBoosting,3,0.25,"IAT, rst_count, flow_duration",0.8752190635070721,0.009913378248315688,0.9910813617322619
+HistGradientBoosting,3,0.5,"IAT, rst_count, flow_duration",0.8616167533492409,0.009913378248315688,0.9886286920795317
+HistGradientBoosting,3,0.75,"IAT, rst_count, flow_duration",0.8073509528134739,0.009913378248315688,0.9870743823416022
+HistGradientBoosting,3,1.0,"IAT, rst_count, flow_duration",0.7709154359725966,0.009913378248315688,0.9891490239026032
+HistGradientBoosting,5,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.9053578326451363,0.009913378248315688,0.9944742274347765
+HistGradientBoosting,5,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.7537670108768287,0.009913378248315688,0.9823934143507523
+HistGradientBoosting,5,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.6941247059220932,0.009913378248315688,0.9714421353275458
+HistGradientBoosting,5,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.5476693908154384,0.009913378248315688,0.9593596370461204
+HistGradientBoosting,5,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.482429789130512,0.009913378248315688,0.9591304808966858
+HistGradientBoosting,10,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.9053578326451363,0.009913378248315688,0.9944742274347765
+HistGradientBoosting,10,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.6243327631749526,0.009913378248315688,0.9754985502397113
+HistGradientBoosting,10,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.574854073651222,0.009913378248315688,0.964824844027316
+HistGradientBoosting,10,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.33923043154611693,0.009913378248315688,0.9487482357818282
+HistGradientBoosting,10,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.1475757271942865,0.009913378248315688,0.8883992692140416
+Random Forest,3,0.0,"IAT, rst_count, flow_duration",0.9183650838528346,0.010490856592877768,0.9942332232070541
+Random Forest,3,0.25,"IAT, rst_count, flow_duration",0.8915478894447834,0.010490856592877768,0.9923398449923503
+Random Forest,3,0.5,"IAT, rst_count, flow_duration",0.8825781258896275,0.010490856592877768,0.9918948173166162
+Random Forest,3,0.75,"IAT, rst_count, flow_duration",0.8695181306125956,0.010490856592877768,0.9916509127347428
+Random Forest,3,1.0,"IAT, rst_count, flow_duration",0.8417075778877359,0.010490856592877768,0.9902057618940323
+Random Forest,5,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.9183650838528346,0.010490856592877768,0.9942332232070541
+Random Forest,5,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.8742108102879538,0.010490856592877768,0.9854354714116658
+Random Forest,5,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.8547721579305103,0.010490856592877768,0.9803189154495837
+Random Forest,5,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.8358046854619136,0.010490856592877768,0.9763190564686253
+Random Forest,5,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.7719754828532641,0.010490856592877768,0.9706537422902402
+Random Forest,10,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.9183650838528346,0.010490856592877768,0.9942332232070541
+Random Forest,10,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.8701837928492306,0.010490856592877768,0.9860382246894268
+Random Forest,10,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.8470800188346183,0.010490856592877768,0.9769025784351535
+Random Forest,10,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.7471406784014926,0.010490856592877768,0.9684617270007772
+Random Forest,10,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.5202064457810635,0.010490856592877768,0.9589531242122209
+Logistic Regression,3,0.0,"IAT, rst_count, flow_duration",0.6862531688603668,0.010490856592877768,0.9548550523330346
+Logistic Regression,3,0.25,"IAT, rst_count, flow_duration",0.579136086635829,0.010490856592877768,0.8827298812016718
+Logistic Regression,3,0.5,"IAT, rst_count, flow_duration",0.5534533975569134,0.010490856592877768,0.8503064454002781
+Logistic Regression,3,0.75,"IAT, rst_count, flow_duration",0.49209481670147726,0.010490856592877768,0.8212206600287048
+Logistic Regression,3,1.0,"IAT, rst_count, flow_duration",0.048595242037864986,0.010490856592877768,0.3999830177108974
+Logistic Regression,5,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.6862531688603668,0.010490856592877768,0.9548550523330346
+Logistic Regression,5,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.6393744891012652,0.010490856592877768,0.9153699534446755
+Logistic Regression,5,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.623099167580042,0.010490856592877768,0.8913512472725209
+Logistic Regression,5,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.6013767623356241,0.010490856592877768,0.8651332959850956
+Logistic Regression,5,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.07788928133190429,0.010490856592877768,0.4671791889676352
+Logistic Regression,10,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.6862531688603668,0.010490856592877768,0.9548550523330346
+Logistic Regression,10,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.8028993336567786,0.010490856592877768,0.9533538683378914
+Logistic Regression,10,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.8220546291533558,0.010490856592877768,0.9446525021024682
+Logistic Regression,10,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.8220995225315825,0.010490856592877768,0.9388105956133703
+Logistic Regression,10,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.822009735775129,0.010490856592877768,0.9297386064927404
+Isolation Forest,3,0.0,"IAT, rst_count, flow_duration",0.5873839003862718,0.01010587102983638,0.9251991852739855
+Isolation Forest,3,0.25,"IAT, rst_count, flow_duration",0.5377610082374817,0.01010587102983638,0.9154780840525811
+Isolation Forest,3,0.5,"IAT, rst_count, flow_duration",0.5330475037698789,0.01010587102983638,0.9152582779302886
+Isolation Forest,3,0.75,"IAT, rst_count, flow_duration",0.5361059527932401,0.01010587102983638,0.9165938850817552
+Isolation Forest,3,1.0,"IAT, rst_count, flow_duration",0.5465773868439091,0.01010587102983638,0.9236839378672367
+Isolation Forest,5,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.5873839003862718,0.01010587102983638,0.9251991852739855
+Isolation Forest,5,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.4928628280933999,0.01010587102983638,0.8967871812568577
+Isolation Forest,5,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.47378092234482744,0.01010587102983638,0.8931917749923273
+Isolation Forest,5,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.4762024433455835,0.01010587102983638,0.8911668085176687
+Isolation Forest,5,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count",0.4674287479052213,0.01010587102983638,0.8992118489868088
+Isolation Forest,10,0.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.5873839003862718,0.01010587102983638,0.9251991852739855
+Isolation Forest,10,0.25,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.47576609766333616,0.01010587102983638,0.898532340448483
+Isolation Forest,10,0.5,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.45292918149308664,0.01010587102983638,0.888227799205474
+Isolation Forest,10,0.75,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.4559546307293498,0.01010587102983638,0.88893780991181
+Isolation Forest,10,1.0,"IAT, rst_count, flow_duration, Header_Length, urg_count, Rate, Number, Tot size, Max, Protocol Type",0.43342432153237387,0.01010587102983638,0.8934193644355508

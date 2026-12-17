@@ -1,0 +1,38 @@
+{
+  "0.001": {
+    "Extra Trees": 0.6527055501937866,
+    "HistGradientBoosting": 0.9379712343215942,
+    "Isolation Forest": 0.12770870327949524,
+    "LightGBM": 0.9840756058692932,
+    "Logistic Regression": 0.9995378255844116,
+    "MLP Autoencoder": 16.524547576904297,
+    "MLPClassifier": 0.9776262640953064,
+    "Random Forest": 0.7900155782699585,
+    "anomaly": 74.73304748535156,
+    "Hybrid": 26.202423095703125
+  },
+  "0.005": {
+    "Extra Trees": 0.48948752880096436,
+    "HistGradientBoosting": 0.784223735332489,
+    "Isolation Forest": 0.07320011407136917,
+    "LightGBM": 0.8876561522483826,
+    "Logistic Regression": 0.7945681810379028,
+    "MLP Autoencoder": 2.9148192405700684,
+    "MLPClassifier": 0.8731967210769653,
+    "Random Forest": 0.6467797160148621,
+    "anomaly": 37.04252624511719,
+    "Hybrid": 21.977693557739258
+  },
+  "0.01": {
+    "Extra Trees": 0.43342146277427673,
+    "HistGradientBoosting": 0.6609733700752258,
+    "Isolation Forest": 0.05526091530919075,
+    "LightGBM": 0.7332518696784973,
+    "Logistic Regression": 0.7343605756759644,
+    "MLP Autoencoder": 2.3470242023468018,
+    "MLPClassifier": 0.761756956577301,
+    "Random Forest": 0.5637913346290588,
+    "anomaly": 22.035877227783203,
+    "Hybrid": 18.61405372619629
+  }
+}

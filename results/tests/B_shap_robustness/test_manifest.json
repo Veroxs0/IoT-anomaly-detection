@@ -1,0 +1,243 @@
+{
+  "test_id": "B_shap_robustness",
+  "finished_at": "2026-12-12 10:27:04",
+  "runtime_minutes": 1.02,
+  "overall_pass": true,
+  "n_checks": 30,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "frozen_HistGradientBoosting_reproduces_v13_recall",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.905358"
+    },
+    {
+      "name": "frozen_Random Forest_reproduces_v13_recall",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.918365"
+    },
+    {
+      "name": "frozen_Logistic Regression_reproduces_v13_recall",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.686253"
+    },
+    {
+      "name": "frozen_Isolation Forest_reproduces_v13_recall",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.587384"
+    },
+    {
+      "name": "validation_rows",
+      "passed": true,
+      "severity": "fail",
+      "detail": "26482"
+    },
+    {
+      "name": "transformed_width_matches_names",
+      "passed": true,
+      "severity": "fail",
+      "detail": "39 vs 39"
+    },
+    {
+      "name": "shap_additivity",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max abs error 3.66e-08"
+    },
+    {
+      "name": "invalid_flags_are_not_dominant_signal",
+      "passed": true,
+      "severity": "warn",
+      "detail": "0.000%"
+    },
+    {
+      "name": "figure_shap_global_beeswarm.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "128771 bytes"
+    },
+    {
+      "name": "figure_shap_global_bar_raw_features.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "56338 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_FP_highest_score.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "108698 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_FP_typical_score.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "112207 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_FN_lowest_score.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "105876 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_FN_most_missed_family_Recon_closest_to_threshold.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "114052 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_TP_near_threshold.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "114304 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_TN_near_threshold.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "115194 bytes"
+    },
+    {
+      "name": "figure_shap_waterfall_Mirai_TP_highest_score.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "106648 bytes"
+    },
+    {
+      "name": "figure_shap_dependence_IAT.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "34058 bytes"
+    },
+    {
+      "name": "figure_shap_dependence_rst_count.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "40644 bytes"
+    },
+    {
+      "name": "figure_shap_dependence_flow_duration.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "33450 bytes"
+    },
+    {
+      "name": "figure_shap_dependence_Header_Length.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "38255 bytes"
+    },
+    {
+      "name": "figure_shap_dependence_urg_count.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "36904 bytes"
+    },
+    {
+      "name": "case_explanations_written",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "robustness_runs_complete",
+      "passed": true,
+      "severity": "fail",
+      "detail": "164"
+    },
+    {
+      "name": "robustness_values_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "clean_hgb_fpr_on_full_benign_matches_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.009913 (V13's 250-benign-row test showed 0.000 - small-sample artifact)"
+    },
+    {
+      "name": "figure_robustness_curves.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "197571 bytes"
+    },
+    {
+      "name": "evasion_alpha0_equals_clean",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "figure_evasion_curves.png",
+      "passed": true,
+      "severity": "fail",
+      "detail": "145398 bytes"
+    },
+    {
+      "name": "one_feature_noise_diagnostic_done",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    }
+  ],
+  "info": {
+    "hgb_confusion_primary_validation": {
+      "TN": 10287,
+      "FP": 103,
+      "FN": 780,
+      "TP": 15312
+    },
+    "false_negatives_by_family": {
+      "Recon": 405,
+      "Spoofing": 281,
+      "Web-based": 67,
+      "BruteForce": 27
+    },
+    "shap_seconds": 2.4,
+    "shap_rows_explained": 305,
+    "top5_features": [
+      "IAT",
+      "rst_count",
+      "flow_duration",
+      "Header_Length",
+      "urg_count"
+    ],
+    "top5_share_of_attribution": 0.827,
+    "invalid_flag_share_of_attribution": 0.0,
+    "hgb_fpr_at_noise_0.05": 0.507,
+    "hgb_recall_at_noise_0.05": 0.9175,
+    "hgb_fpr_at_nan_0.05": 0.0663,
+    "isolation_forest_fpr_at_noise_0.05": 0.0145,
+    "hgb_recall_when_top5_features_fully_set_to_benign_median": 0.4824,
+    "noise_culprit_features_hgb_top5": [
+      {
+        "feature": "IAT",
+        "benign_fpr": 0.5037
+      },
+      {
+        "feature": "Number",
+        "benign_fpr": 0.011
+      },
+      {
+        "feature": "syn_count",
+        "benign_fpr": 0.0103
+      },
+      {
+        "feature": "Min",
+        "benign_fpr": 0.0102
+      },
+      {
+        "feature": "Duration",
+        "benign_fpr": 0.0102
+      }
+    ]
+  }
+}

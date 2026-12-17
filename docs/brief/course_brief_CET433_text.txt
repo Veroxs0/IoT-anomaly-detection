@@ -1,0 +1,105 @@
+ Department of Computer Science Technology
+ Network and Cybersecurity
+                     Technology Program
+ CET433
+      - Selected Topics in Cyber
+ Fall 2026 - Project#Ideas
+ Instructors: Dr.
+                Mariam Labib
+ Eng.Maryam Adel
+
+
+
+
+                                               Overview
+Each team of 3–4 students pick one of eight projects that apply AI to a real cybersecurity problem and defends
+it in two phases worth 20 marks in total.
+
+   • Phase 1 (8 marks), proposal and baseline: problem and market case, dataset, leak-free preprocessing
+     pipeline, first baseline model.
+   • Phase 2 (12 marks), final system and defense: improved models, evaluation, explainability, working
+     demo, report and individual oral.
+   • Tools: Google Colab and a shared GitHub repo, the same stack used in the weekly labs (scikit-learn,
+     pandas, Keras where needed).
+
+
+Marking scheme (20 marks)
+Blue rows are Phase 1; orange rows are Phase 2.
+
+  Phase    Criterion                         Marks    What we look for
+                                                      Named customer (bank, SOC, SME), cost of the threat,
+    1      Problem and market case             2
+                                                      why AI helps, success metric defined up front
+                                                      Dataset source and licence, EDA, cleaning, encoding,
+    1      Data and preprocessing pipeline     3
+                                                      scaling, split before fit, class-imbalance handling
+                                                      Working baseline, confusion matrix, precision, recall, F1,
+    1      Baseline model and metrics          3
+                                                      justified metric choice (not accuracy alone)
+                                                      At least 3 algorithms compared, cross-validated tuning,
+    2      Final models and improvement        4
+                                                      measurable gain over the baseline
+           Evaluation, explainability and             Threshold choice for the business cost, SHAP or LIME
+    2                                          3
+           robustness                                 explanation, one adversarial or drift test
+                                                      Runs end to end on unseen data: dashboard, API or
+    2      Working prototype / demo            2
+                                                      notebook app
+                                                      Clear write-up, limitations, deployment and cost
+    2      Report and business case            1.5
+                                                      discussion, ethics statement
+           Oral discussion and individual             Each member answers on their own part; commit history
+    2                                          1.5
+           contribution                               matches the claimed work
+
+           Total                               20     Phase 1 = 8, Phase 2 = 12
+Requirements for every project
+All eight projects share one rulebook so marks are comparable across teams.
+
+  • Data: public or anonymized datasets only; cite source and licence. Never capture or attack traffic on a
+    network you do not own; use an isolated VM lab.
+  • Pipeline: one Pipeline object per model, split before any fit, stratified or time-based split, fixed
+    random seed, and a documented leakage check.
+  • Models: Students choose their own machine learning models; each project below names the
+    preferred choice. Baseline: any simple, sensible model (for example Logistic Regression, KNN, Naive
+    Bayes or a Decision Tree). Stronger models: at least two (tree ensemble, boosting, anomaly detector
+    or neural network), all tuned by cross-validation on training data only. Justify every model choice in
+    the report.
+  • Metrics: precision, recall, F1 and a confusion matrix, plus one business metric (analyst hours saved,
+    fraud loss avoided, or missed-attack cost) with stated assumptions.
+  • Explainability: SHAP or LIME for at least one false negative and one false positive.
+  • Robustness: one test of the model under attack or change: evasion, poisoning, or data drift.
+  • Deliverables: Colab notebook, GitHub repo with README, 10–15 page report, demo, and a 10-
+    minute talk per phase.
+  • Dataset names are starting points: the team must confirm each dataset is still downloadable and
+    permitted before Phase 1.
+
+
+
+
+                                                                                                      Page | 2
+Project 7: IoT and Smart-Device Anomaly Detection for SMEs
+  Market need: Small businesses, clinics and smart buildings deploy cameras, sensors and routers but
+  have no security staff, and IoT devices are often left unpatched. IT providers and router vendors need
+  cheap, lightweight detection that runs on small devices and works even when no labeled attacks are
+  available.
+
+
+  • Customer: SME managed-IT provider, smart-building operator, or home-router vendor.
+  • Datasets: CIC-IoT-2023, TON_IoT, Bot-IoT.
+  • Models: Students choose their own models. Preferred: Isolation Forest or a small autoencoder
+    trained on normal traffic only, plus Random Forest as the supervised comparison. Baseline of your
+    choice (e.g. KNN or Logistic Regression); One-Class SVM as an extra option.
+  • Phase 1 (8): device inventory and market case, feature set per device type, normal-only baseline,
+    comparison of supervised vs unsupervised framing.
+  • Phase 2 (12): per-device anomaly models, detection of an attack type never seen in training, model-
+    size and speed test for an edge device (Raspberry Pi class), alert dashboard.
+  • Stretch: PCA visualization of normal vs attack traffic per device.
+
+Pipeline
+
+
+
+
+                                                                                                   Page | 9
+

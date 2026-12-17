@@ -1,4 +1,0 @@
-model,flash_bytes_measured_or_formula,flash_bytes_formula,ram_static_plus_stack_bytes,stack_bytes,flash_pct_of_1.2MB_partition,ram_pct_of_300KB_budget,fits_esp32,method
-hgb_selected_200x63_all46,225662,225662,404,404,18.8,0.13,True,n/a
-hgb_small_50x31_noIAT,27806,27806,396,396,2.3,0.13,True,n/a
-hgb_tiny_25x15_all46,6837,6837,404,404,0.6,0.13,True,n/a

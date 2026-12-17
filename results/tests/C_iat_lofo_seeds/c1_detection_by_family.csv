@@ -1,0 +1,71 @@
+feature_set,model,family,detection_rate
+all_46,Logistic Regression,BruteForce,0.29508196721311475
+all_46,Logistic Regression,DDoS,0.9995852343425964
+all_46,Logistic Regression,DoS,1.0
+all_46,Logistic Regression,Mirai,0.9995061728395062
+all_46,Logistic Regression,Recon,0.4738589211618257
+all_46,Logistic Regression,Spoofing,0.17185185185185184
+all_46,Logistic Regression,Web-based,0.10714285714285714
+all_46,Random Forest,BruteForce,0.7540983606557377
+all_46,Random Forest,DDoS,1.0
+all_46,Random Forest,DoS,1.0
+all_46,Random Forest,Mirai,1.0
+all_46,Random Forest,Recon,0.8360995850622407
+all_46,Random Forest,Spoofing,0.7837037037037037
+all_46,Random Forest,Web-based,0.8134920634920635
+all_46,HistGradientBoosting,BruteForce,0.7786885245901639
+all_46,HistGradientBoosting,DDoS,1.0
+all_46,HistGradientBoosting,DoS,1.0
+all_46,HistGradientBoosting,Mirai,1.0
+all_46,HistGradientBoosting,Recon,0.8319502074688797
+all_46,HistGradientBoosting,Spoofing,0.7918518518518518
+all_46,HistGradientBoosting,Web-based,0.7341269841269841
+all_46,Isolation Forest,BruteForce,0.03278688524590164
+all_46,Isolation Forest,DDoS,0.9489838241393612
+all_46,Isolation Forest,DoS,0.9466666666666667
+all_46,Isolation Forest,Mirai,0.9920987654320987
+all_46,Isolation Forest,Recon,0.27883817427385893
+all_46,Isolation Forest,Spoofing,0.14
+all_46,Isolation Forest,Web-based,0.07142857142857142
+all_46,MLP Autoencoder,BruteForce,0.01639344262295082
+all_46,MLP Autoencoder,DDoS,0.7052398728051984
+all_46,MLP Autoencoder,DoS,0.7222222222222222
+all_46,MLP Autoencoder,Mirai,0.8449382716049383
+all_46,MLP Autoencoder,Recon,0.26597510373443983
+all_46,MLP Autoencoder,Spoofing,0.05851851851851852
+all_46,MLP Autoencoder,Web-based,0.03968253968253968
+no_IAT,Logistic Regression,BruteForce,0.30327868852459017
+no_IAT,Logistic Regression,DDoS,0.9995852343425964
+no_IAT,Logistic Regression,DoS,1.0
+no_IAT,Logistic Regression,Mirai,1.0
+no_IAT,Logistic Regression,Recon,0.47925311203319504
+no_IAT,Logistic Regression,Spoofing,0.17777777777777778
+no_IAT,Logistic Regression,Web-based,0.10714285714285714
+no_IAT,Random Forest,BruteForce,0.3770491803278688
+no_IAT,Random Forest,DDoS,0.9954375777685608
+no_IAT,Random Forest,DoS,1.0
+no_IAT,Random Forest,Mirai,1.0
+no_IAT,Random Forest,Recon,0.64149377593361
+no_IAT,Random Forest,Spoofing,0.5407407407407407
+no_IAT,Random Forest,Web-based,0.5198412698412699
+no_IAT,HistGradientBoosting,BruteForce,0.5081967213114754
+no_IAT,HistGradientBoosting,DDoS,0.9990322134660583
+no_IAT,HistGradientBoosting,DoS,1.0
+no_IAT,HistGradientBoosting,Mirai,1.0
+no_IAT,HistGradientBoosting,Recon,0.6568464730290456
+no_IAT,HistGradientBoosting,Spoofing,0.5733333333333334
+no_IAT,HistGradientBoosting,Web-based,0.5396825396825397
+no_IAT,Isolation Forest,BruteForce,0.02459016393442623
+no_IAT,Isolation Forest,DDoS,0.9422093184017697
+no_IAT,Isolation Forest,DoS,0.9492592592592592
+no_IAT,Isolation Forest,Mirai,0.9925925925925926
+no_IAT,Isolation Forest,Recon,0.26099585062240666
+no_IAT,Isolation Forest,Spoofing,0.1688888888888889
+no_IAT,Isolation Forest,Web-based,0.09523809523809523
+no_IAT,MLP Autoencoder,BruteForce,0.02459016393442623
+no_IAT,MLP Autoencoder,DDoS,0.7474077146412277
+no_IAT,MLP Autoencoder,DoS,0.84
+no_IAT,MLP Autoencoder,Mirai,0.9308641975308642
+no_IAT,MLP Autoencoder,Recon,0.26473029045643154
+no_IAT,MLP Autoencoder,Spoofing,0.04814814814814815
+no_IAT,MLP Autoencoder,Web-based,0.04365079365079365

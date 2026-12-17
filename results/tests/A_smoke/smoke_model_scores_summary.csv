@@ -1,0 +1,11 @@
+model,finite_scores,roc_auc_on_sample,ms_per_record_colab_cpu,alert_rate_at_frozen_threshold
+Logistic Regression,True,0.9965,0.0029,0.966
+Random Forest,True,0.9997,0.0197,0.9758
+Extra Trees,True,0.9995,0.0201,0.9739
+HistGradientBoosting,True,0.9998,0.0185,0.9756
+LightGBM,True,0.9997,0.0153,0.976
+MLPClassifier,True,0.9991,0.0043,0.9706
+Isolation Forest,True,0.9968,0.0141,0.9609
+anomaly,True,0.9909,0.1055,0.942
+MLP Autoencoder,True,0.987,0.0039,0.8353
+Hybrid,True,0.9998,0.0323,0.9756

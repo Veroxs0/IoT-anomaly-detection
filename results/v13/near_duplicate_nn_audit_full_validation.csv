@@ -1,0 +1,2 @@
+comparison,distance_p05,distance_p25,distance_median,distance_p75,fraction_distance_le_threshold,threshold
+primary_validation_to_full_retained_train,0.00068039441248402,0.12362479418516159,0.5105262994766235,0.9338773488998413,0.23004304810814893,0.1

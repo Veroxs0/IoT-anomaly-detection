@@ -1,0 +1,2 @@
+held_out_attack_family,mirai_sample_rows,mirai_detection_rate,interpretation
+Mirai,2025,1.0,Held-out family diagnostic only; Mirai resembles DDoS flood traffic in TRAIN and this is not proof of zero-day detection.

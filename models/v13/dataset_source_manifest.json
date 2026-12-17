@@ -1,0 +1,12 @@
+{
+  "dataset_id": "lacg030175/CIC-IoT-2023-neto-full",
+  "dataset_config": "random_3way",
+  "dataset_revision_sha": "bc3fc53b0537cf558f404cf379434b925d14233a",
+  "dataset_revision_used": "bc3fc53b0537cf558f404cf379434b925d14233a",
+  "source_split_roles": {
+    "train": "TRAIN only: fitting and grouped CV",
+    "test": "TEST only: operating-threshold calibration",
+    "validation": "VALIDATION only: blind evaluation and reserve sampling"
+  },
+  "note": "The source random_3way partitions are consumed separately; no global row re-split is performed."
+}

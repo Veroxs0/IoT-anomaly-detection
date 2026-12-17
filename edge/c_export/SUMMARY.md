@@ -1,0 +1,10 @@
+# edge/c_export/: the model as C code
+
+The selected HGB (and two smaller variants) written out as plain C, so it can run without Python on a laptop or on the ESP32. The exporter stores 9 bytes per tree node (feature, threshold, left, right) and rounds thresholds down to float32 so the C result matches scikit-learn exactly. Compared with scikit-learn on 3,000 flows (also with 5% missing cells): max score difference about 1e-5, 100% same alert decisions. The same file compiles under Arduino. Test D made the first version of these files (`results/tests/D_edge/c_export/`); this version replaces `isfinite()` with an inline helper so Arduino can compile it.
+
+| File | What it is and how it works | Output, and where it goes |
+|---|---|---|
+| `ids_hgb_selected_200x63_all46.c` | **Full model**: 200 trees, 63 leaves, all 46 features, 25,000 nodes, about 225 KB flash. Function `float ids_raw_score(const float *x)` returns the raw log-odds; `ids_visited_nodes()` counts nodes visited. Missing values (NaN/inf) are replaced by the stored medians. Alert when raw ≥ `ALERT_LOGIT` (probability 0.661). | Compiled by `edge/edge_sim.py` (into `results/edge/latest/build/`); embedded in the ESP32 sketch `ids_full_200x63`. |
+| `ids_hgb_small_50x31_noIAT.c` | **Small no-IAT model**: 50 trees, 31 leaves, 45 features (IAT removed), about 27.8 KB flash. Macro recall 0.789 on validation (the same-size 46-feature model gets 0.888, the full model 0.905): the price of dropping IAT. Much more robust to noise (Test C). | As above; sketch `ids_small_50x31_noIAT`. |
+| `ids_hgb_tiny_25x15_all46.c` | **Tiny model**: 25 trees, 15 leaves, 46 features, 725 nodes, about 6.8 KB flash, recall 0.866. | As above; sketch `ids_tiny_25x15`. |
+| `bench_harness.c` | Laptop benchmark program. `ids_bench rows.bin n_rows n_inputs warmup_passes rate_flows_per_s out.csv`: feeds the flows to the model, optionally paced at a fixed arrival rate (rate 0 = flat out), and measures time per flow. Works on Linux, macOS and Windows. | One CSV line per flow (`row, raw_score, service_ns, latency_ns, nodes_visited`) and a summary line on screen; `edge_sim.py` reads them. |

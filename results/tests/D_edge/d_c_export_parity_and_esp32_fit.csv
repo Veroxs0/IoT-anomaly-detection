@@ -1,0 +1,4 @@
+cols,n_trees,n_nodes,flash_bytes_nodes,flash_bytes_tables,n_model_inputs_after_variance,name,rows_tested,max_abs_raw_diff_vs_sklearn,alert_decision_agreement,avg_nodes_visited_per_flow,c_source_kb,flash_bytes_total_model,fits_default_app_partition_1p2MB,ram_needed_bytes_for_inference,esp32_ms_per_flow_ESTIMATE_low,esp32_ms_per_flow_ESTIMATE_high
+all_46,200,25000,225000,662,39,hgb_selected_200x63_all46,3000,6.902403747233166e-06,1.0,1148.6566666666668,690.8,225662,True,404,0.2871641666666667,0.7179104166666667
+no_IAT,50,3050,27450,356,38,hgb_small_50x31_noIAT,3000,1.4401405481478946e-06,1.0,277.57,85.4,27806,True,400,0.0693925,0.17348125
+all_46,25,725,6525,312,39,hgb_tiny_25x15_all46,3000,1.035225486667457e-06,1.0,101.43566666666666,22.1,6837,True,404,0.025358916666666665,0.06339729166666666

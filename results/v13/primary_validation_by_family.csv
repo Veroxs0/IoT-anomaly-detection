@@ -1,0 +1,9 @@
+attack_family,sample_rows,predicted_alert_rate,metric_interpretation
+Benign,10390,0.009913378248315688,benign_false_alert_rate
+BruteForce,122,0.7786885245901639,attack_detection_rate
+DDoS,7233,1.0,attack_detection_rate
+DoS,2700,1.0,attack_detection_rate
+Mirai,2025,1.0,attack_detection_rate
+Recon,2410,0.8319502074688797,attack_detection_rate
+Spoofing,1350,0.7918518518518518,attack_detection_rate
+Web-based,252,0.7341269841269841,attack_detection_rate

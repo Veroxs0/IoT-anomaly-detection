@@ -1,0 +1,12 @@
+# P7 edge simulator + dashboard. Python 3.10 - 3.13.
+# scikit-learn MUST be exactly 1.6.1: the frozen V13 models were pickled with it.
+numpy
+pandas
+pyarrow        # pandas needs it to read the .parquet files (dashboard/build_dashboard_data.py)
+psutil
+matplotlib
+scikit-learn==1.6.1
+joblib
+threadpoolctl
+ziglang        # C compiler on Windows (the simulator finds and uses it); not needed on Linux/macOS
+pyserial       # only for esp32/esp32_collect.py

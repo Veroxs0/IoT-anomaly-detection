@@ -1,0 +1,127 @@
+{
+  "test_id": "C_ablation_lofo_seeds",
+  "finished_at": "2026-12-12 12:59:57",
+  "runtime_minutes": 1.1,
+  "overall_pass": true,
+  "n_checks": 10,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "cache_row_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "(50693, 50693, 33643, 26482)"
+    },
+    {
+      "name": "c1_refit_reproduces_v13_LR",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.6862 vs V13 0.6863; FPR 0.0105 vs 0.0105"
+    },
+    {
+      "name": "c1_refit_reproduces_v13_RF",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.9184 vs V13 0.9184; FPR 0.0105 vs 0.0105"
+    },
+    {
+      "name": "c1_refit_reproduces_v13_HGB",
+      "passed": true,
+      "severity": "fail",
+      "detail": "recall 0.9054 vs V13 0.9054; FPR 0.0099 vs 0.0099"
+    },
+    {
+      "name": "c1_refit_reproduces_v13_IF",
+      "passed": true,
+      "severity": "warn",
+      "detail": "recall 0.5871 vs V13 0.5874; FPR 0.0100 vs 0.0101"
+    },
+    {
+      "name": "c1_refit_reproduces_v13_AE",
+      "passed": true,
+      "severity": "warn",
+      "detail": "recall 0.4439 vs V13 0.4439; FPR 0.0110 vs 0.0110"
+    },
+    {
+      "name": "lofo_all_runs_complete",
+      "passed": true,
+      "severity": "fail",
+      "detail": "60"
+    },
+    {
+      "name": "lofo_values_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "seed_runs_complete",
+      "passed": true,
+      "severity": "fail",
+      "detail": "50"
+    },
+    {
+      "name": "figure_written",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    }
+  ],
+  "info": {
+    "balanced_train_equals_pool_size_so_seeds_change_only_model_randomness": true,
+    "lofo_families": [
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Recon",
+      "Spoofing",
+      "Web-based"
+    ],
+    "val_family_rows": {
+      "Benign": 10390,
+      "DDoS": 7233,
+      "DoS": 2700,
+      "Recon": 2410,
+      "Mirai": 2025,
+      "Spoofing": 1350,
+      "Web-based": 252,
+      "BruteForce": 122
+    },
+    "c1_minutes": 0.4,
+    "hgb_fpr_under_5pct_noise": {
+      "all_46": 0.5068,
+      "no_IAT": 0.038
+    },
+    "hgb_macro_recall": {
+      "all_46": 0.9054,
+      "no_IAT": 0.8217
+    },
+    "hgb_mirai_detection": {
+      "all_46": 1.0,
+      "no_IAT": 1.0
+    },
+    "lofo_hgb_unseen_detection": {
+      "all_46": {
+        "BruteForce": 0.246,
+        "DDoS": 1.0,
+        "DoS": 1.0,
+        "Recon": 0.644,
+        "Spoofing": 0.581,
+        "Web-based": 0.758
+      },
+      "no_IAT": {
+        "BruteForce": 0.361,
+        "DDoS": 0.99,
+        "DoS": 1.0,
+        "Recon": 0.523,
+        "Spoofing": 0.15,
+        "Web-based": 0.468
+      }
+    },
+    "hgb_seed_std_recall": {
+      "all_46": 0.0,
+      "no_IAT": 0.0
+    }
+  }
+}

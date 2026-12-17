@@ -1,0 +1,47 @@
+partition_role,feature,rows_emitted_after_filter_and_shuffle,nan_or_parse_invalid,inf,float32_overflow,invalid_feature_cells_percent_of_valid_label_cells,all_features_invalid_rows_dropped
+canonical_test_calibration,flow_duration,600000,0,0,0,0.0,0
+canonical_test_calibration,Header_Length,600000,0,0,0,0.0,0
+canonical_test_calibration,Protocol Type,600000,0,0,0,0.0,0
+canonical_test_calibration,Duration,600000,0,0,0,0.0,0
+canonical_test_calibration,Rate,600000,0,0,0,0.0,0
+canonical_test_calibration,Srate,600000,0,0,0,0.0,0
+canonical_test_calibration,Drate,600000,0,0,0,0.0,0
+canonical_test_calibration,fin_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,syn_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,rst_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,psh_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,ack_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,ece_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,cwr_flag_number,600000,0,0,0,0.0,0
+canonical_test_calibration,ack_count,600000,0,0,0,0.0,0
+canonical_test_calibration,syn_count,600000,0,0,0,0.0,0
+canonical_test_calibration,fin_count,600000,0,0,0,0.0,0
+canonical_test_calibration,urg_count,600000,0,0,0,0.0,0
+canonical_test_calibration,rst_count,600000,0,0,0,0.0,0
+canonical_test_calibration,HTTP,600000,0,0,0,0.0,0
+canonical_test_calibration,HTTPS,600000,0,0,0,0.0,0
+canonical_test_calibration,DNS,600000,0,0,0,0.0,0
+canonical_test_calibration,Telnet,600000,0,0,0,0.0,0
+canonical_test_calibration,SMTP,600000,0,0,0,0.0,0
+canonical_test_calibration,SSH,600000,0,0,0,0.0,0
+canonical_test_calibration,IRC,600000,0,0,0,0.0,0
+canonical_test_calibration,TCP,600000,0,0,0,0.0,0
+canonical_test_calibration,UDP,600000,0,0,0,0.0,0
+canonical_test_calibration,DHCP,600000,0,0,0,0.0,0
+canonical_test_calibration,ARP,600000,0,0,0,0.0,0
+canonical_test_calibration,ICMP,600000,0,0,0,0.0,0
+canonical_test_calibration,IPv,600000,0,0,0,0.0,0
+canonical_test_calibration,LLC,600000,0,0,0,0.0,0
+canonical_test_calibration,Tot sum,600000,0,0,0,0.0,0
+canonical_test_calibration,Min,600000,0,0,0,0.0,0
+canonical_test_calibration,Max,600000,0,0,0,0.0,0
+canonical_test_calibration,AVG,600000,0,0,0,0.0,0
+canonical_test_calibration,Std,600000,0,0,0,0.0,0
+canonical_test_calibration,Tot size,600000,0,0,0,0.0,0
+canonical_test_calibration,IAT,600000,0,0,0,0.0,0
+canonical_test_calibration,Number,600000,0,0,0,0.0,0
+canonical_test_calibration,Magnitue,600000,0,0,0,0.0,0
+canonical_test_calibration,Radius,600000,0,0,0,0.0,0
+canonical_test_calibration,Covariance,600000,0,0,0,0.0,0
+canonical_test_calibration,Variance,600000,0,0,0,0.0,0
+canonical_test_calibration,Weight,600000,0,0,0,0.0,0

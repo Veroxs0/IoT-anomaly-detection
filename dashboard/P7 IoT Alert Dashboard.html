@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>P7 IoT Alert Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e3e6eb;--ac:#2563eb;--bad:#dc2626;--ok:#16a34a;--wn:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e8ebf1;--mut:#9aa3b2;--bd:#272c38;--ac:#6ea0ff;--bad:#f87171;--ok:#4ade80;--wn:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e8ebf1;--mut:#9aa3b2;--bd:#272c38;--ac:#6ea0ff;--bad:#f87171;--ok:#4ade80;--wn:#fbbf24}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 12px}p.sub{color:var(--mut);margin:4px 0 18px;font-size:13px}
+.grid{display:grid;gap:16px}.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:16px}
+#live-run{margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}.mt{margin-top:16px}
+.lab{color:var(--mut);font-size:12px}.val{font-size:26px;font-weight:650}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.warn{border-left:4px solid var(--wn);background:var(--card);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px;border:1px solid var(--bd);border-left:4px solid var(--wn)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}.row .n{width:100px}.row .t{flex:1;background:var(--bd);height:12px;border-radius:6px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--ac)}.row .c{width:100px;text-align:right;font-variant-numeric:tabular-nums}.row.b .t i{background:var(--bad)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:500}
+.tag{padding:1px 8px;border-radius:9px;font-size:12px}.t1{background:rgba(22,163,74,.15);color:var(--ok)}.t0{background:rgba(220,38,38,.15);color:var(--bad)}
+button,select,input[type=number]{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 10px}button{cursor:pointer}
+input[type=number]{width:100%}label.f{display:block;font-size:12px;color:var(--mut)}.inp{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:10px}
+.scr{max-height:380px;overflow:auto}.bar{display:inline-block;height:8px;border-radius:4px;background:var(--ac);vertical-align:middle;margin-right:6px}
+small{color:var(--mut)}
+.err{border:1px solid var(--bad);border-left:4px solid var(--bad);border-radius:10px;padding:10px 14px;font-size:13px;margin:10px 0}
+.note{color:var(--mut);font-size:12px;margin:8px 0 0}details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--mut)}
+.src{font-size:12px;color:var(--mut)}.src code{background:var(--bd);padding:1px 5px;border-radius:5px}img.fig{max-width:100%;border-radius:10px;margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:10px}.figs figure{margin:0;border:1px solid var(--bd);border-radius:10px;padding:10px}.figs img{width:100%;height:auto;border-radius:6px;background:#fff;display:block}.figs figcaption{font-size:12px;color:var(--mut);margin-top:6px}.figs figcaption b{color:var(--tx,inherit);display:block;font-size:13px}.lim li{margin:6px 0;font-size:13px}
+</style></head><body><main>
+<h1>IoT Alert Dashboard</h1>
+<p class="sub">HistGradientBoosting · <span id="nn">…</span> flows · every number on this page is read from the CSV/JSON files in <code>results/</code> when the page loads</p>
+<div id="system-status" class="warn" role="status">Connecting to the local P7 system…</div>
+<div id="load-error"></div>
+<div class="warn"><b>How to read this page.</b> The frozen V13 model scored a validation sample once, offline (nothing is scored in the browser). That sample is about 61% attacks, so it is not realistic traffic: at 99% benign traffic the HGB's precision would be only about 0.5. The threshold slider only explains the trade-off; the protocol threshold was fixed on TEST at a 1% benign false-alarm rate, and <b>a threshold must never be chosen on this page</b>.</div>
+<div id="live-run" class="grid k mt" aria-live="polite"></div>
+<div class="card">
+ <h2>Alert threshold: <span id="tv"></span> <small id="tn"></small></h2>
+ <input id="sl" type="range" min="0" value="0"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><small>Lower = more alerts and more false alerts</small><span><button id="rs">Reset to selected</button></span></div>
+</div>
+<div class="grid k mt">
+ <div class="card"><div class="lab">Total alerts</div><div class="val" id="k1"></div><small id="k1s"></small></div>
+ <div class="card"><div class="lab">True alerts (real attacks)</div><div class="val ok" id="k2"></div><small id="k2s"></small></div>
+ <div class="card"><div class="lab">False alerts (benign flagged)</div><div class="val bad" id="k3"></div><small id="k3s"></small></div>
+ <div class="card"><div class="lab">Attack recall (family average)</div><div class="val" id="k4"></div><small id="k4s"></small></div>
+</div>
+<p class="note">Three different recall numbers exist, so always say which: the V13 headline <b>0.905</b> is a macro average over fine-grained labels (see Model comparison); the card above averages the 7 attack families; the flow-weighted recall is <span id="fwr">…</span>.</p>
+<div class="grid two">
+ <div class="card"><h2>Alerts by attack type</h2><div id="bars"></div></div>
+ <div class="card"><h2>False alerts vs threshold</h2><svg id="ch" viewBox="0 0 400 220" width="100%" role="img" aria-label="False alerts versus threshold"></svg></div>
+</div>
+<div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><h2 style="margin:0">Top alerts by score</h2><span><label><small><input type="checkbox" id="fo"> false alerts only</small></label></span></div>
+ <div class="sc"><table><thead><tr><th>#</th><th>Flow (row in validation sample)</th><th>Score</th><th>Offline label</th><th>Result</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="note">"Offline label" is the ground truth, shown for evaluation only; on live traffic it would not exist. Only 170 flows are listed (the 120 highest-scoring plus the 50 highest-scoring benign), so the list can be short at high thresholds.</p>
+ </div>
+<div class="card mt"><h2>Why a flow is alerted (SHAP, Test B)</h2><p class="note" style="margin-top:0">Explanations of the same frozen HGB on the validation sample. Click a figure to open it full size.</p><div class="figs" id="fig-why"></div></div>
+<div class="card mt"><h2>Per-IP alerts</h2>
+ <div id="ipwarn" class="warn"></div>
+ <div class="grid k" id="ipk"></div>
+ <div style="margin:10px 0 6px"><label class="f">Show <select id="ipf"><option value="-1">All roles</option></select></label></div>
+ <div class="sc scr"><table><thead><tr><th>IP</th><th>Role</th><th>Alerts</th><th>As source</th><th>As target</th><th>Flows</th><th>Alert rate</th><th>False alarms</th><th>Missed attacks</th><th>Top family</th></tr>
+ </thead><tbody id="ipt"></tbody></table></div>
+ <details><summary>Top IPs by alerts (figure from the per-IP notebook)</summary><img class="fig" src="/data/per_ip/top_ips_by_alerts.png" alt="Top IPs by alerts" onerror="this.replaceWith(document.createTextNode('Figure not found in results/per_ip/.'))"></details></div>
+<div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><h2 style="margin:0">Edge deployment</h2><label class="f" style="margin:0">Run <select id="runsel"></select></label></div>
+ <p class="note" id="runinfo"></p>
+ <div class="sc"><table><thead><tr><th>Profile</th><th>C full model ms/flow</th><th>p99 ms</th><th>C tiny model ms/flow</th><th>scikit-learn per-flow ms</th><th>Keeps up</th></tr></thead><tbody id="ed"></tbody></table></div>
+ <div id="edgewarn" class="note"></div><div class="figs" id="fig-edge"></div></div>
+<div class="card mt"><h2>Model comparison (V13, primary validation, frozen thresholds)</h2><div class="sc"><table><thead><tr><th>Model</th><th>Macro recall</th><th>Benign FPR</th><th>AP</th></tr></thead><tbody id="md"></tbody></table></div>
+ <p class="note">Macro recall = average over fine-grained attack labels at each model's frozen threshold (1% benign false-alarm cap set on TEST). AP = macro-weighted average precision. The row "anomaly" is the unsupervised One-Class SVM (its candidate name is shown under each model, read from the same CSV); it never sees attack labels.</p></div>
+<div class="card mt"><h2>Limits to state in the defense</h2>
+ <p class="note" style="margin-top:0">Every number below is computed from the test result files when the page loads. This panel was rebuilt from those files because the text of the 14 Dec "Defense notes" panel was not available.</p>
+ <ul class="lim" id="limits"></ul><div class="figs" id="fig-fail"></div></div>
+<div class="card mt"><h2>Where this data comes from</h2><div class="src" id="srcs">Loading…</div></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),f=x=>Math.round(x).toLocaleString();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parseCSV(text){const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}
+  else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ const h=rows.shift();return rows.filter(r=>r.length>1||r[0]!=='').map(r=>Object.fromEntries(h.map((k,j)=>[k,r[j]])))}
+const DATA='/data/',used=[];
+async function getText(p){const r=await fetch(DATA+p,{cache:'no-store'});if(!r.ok)throw Error(p+' (HTTP '+r.status+')');used.push(p);return r.text()}
+const getCSV=async p=>parseCSV(await getText(p)),getJSON=async p=>JSON.parse(await getText(p));
+const FAMS=['DDoS','DoS','Mirai','Recon','Spoofing','Web-based','BruteForce'];
+let D=null,si=0,sl=$('sl');
+function errBox(msg){$('load-error').insertAdjacentHTML('beforeend','<div class="err">'+msg+'</div>')}
+
+/* ---------- threshold panels (results/dashboard/*.csv) ---------- */
+async function loadAlerts(){
+ const [sweep,fam,top,meta,man]=await Promise.all([getCSV('dashboard/threshold_sweep.csv'),getCSV('dashboard/family_totals.csv'),getCSV('dashboard/top_alerts.csv'),getJSON('dashboard/dashboard_meta.json'),getJSON('dashboard/test_manifest.json')]);
+ const tot=FAMS.concat('Benign').map(n=>+fam.find(x=>x.family==n).flows);
+ D={grid:sweep.map(r=>+r.threshold),rows:sweep.map(r=>[+r.total_alerts].concat(FAMS.map(n=>+r['alerts_'+n]),[+r.false_alerts_benign])),
+    fams:FAMS.concat('Benign'),tot,n:tot.reduce((a,b)=>a+b,0),thr:meta.threshold,
+    top:top.map(r=>[+r.row_in_validation_primary,+r.score,r.fine_label,r.family]),meta,man};
+ si=sweep.findIndex(r=>r.is_selected==='1');sl.max=D.grid.length-1;sl.value=si;
+ $('nn').textContent=D.n.toLocaleString();
+ const c=meta.confusion_at_selected_threshold;$('fwr').innerHTML='<b>'+(meta.flow_weighted_attack_recall_at_selected_threshold*100).toFixed(1)+'%</b> ('+f(c.TP)+' of '+f(c.TP+c.FN)+' attack flows)';
+ if(!man.overall_pass)errBox('The dashboard data build did not pass its checks ('+man.n_failed+' failed). Re-run <code>python dashboard/build_dashboard_data.py</code> and open <code>results/dashboard/test_manifest.json</code>.');
+ draw();
+}
+function line(id,ys,cur,H,fmt,mark){const G=D.grid,W=400,l=48,r=10,tp=10,b=28,my=Math.max(...ys)||1;
+ const X=t=>l+(t-G[0])/(G[G.length-1]-G[0])*(W-l-r),Y=v=>tp+(1-v/my)*(H-tp-b);
+ let g='';for(let k=0;k<=4;k++){const v=my*k/4;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${fmt(v)}</text>`}
+ [0.1,0.3,0.5,0.7,0.9].forEach(t=>g+=`<text x="${X(t)}" y="${H-12}" text-anchor="middle" font-size="10" fill="var(--mut)">${t}</text>`);
+ g+=`<text x="${(W+l)/2}" y="${H-1}" text-anchor="middle" font-size="10" fill="var(--mut)">threshold</text>`;
+ g+=`<path d="${G.map((t,k)=>(k?'L':'M')+X(t).toFixed(1)+','+Y(ys[k]).toFixed(1)).join('')}" fill="none" stroke="${mark}" stroke-width="2"/><line x1="${X(D.thr)}" x2="${X(D.thr)}" y1="${tp}" y2="${H-b}" stroke="var(--mut)" stroke-dasharray="4 3"/><circle cx="${X(G[cur])}" cy="${Y(ys[cur])}" r="5" fill="${mark}"/>`;$(id).innerHTML=g}
+function draw(){ if(!D)return;
+ const nb=D.tot[7],G=D.grid,rec=i=>{let s=0;for(let j=0;j<7;j++)s+=D.rows[i][j+1]/D.tot[j];return s/7};
+ const i=+sl.value,t=G[i],r=D.rows[i],tot=r[0],fp=r[8],tp=tot-fp;
+ $('tv').textContent=t.toFixed(3);$('tn').textContent=i==si?'(selected: frozen on TEST at a 1% benign false-alarm cap)':'';
+ $('k1').textContent=f(tot);$('k1s').textContent=f(D.n-tot)+' flows not alerted';
+ $('k2').textContent=f(tp);$('k2s').textContent='of '+f(D.n-nb)+' attack flows';
+ $('k3').textContent=f(fp);$('k3s').textContent='FPR '+(fp/nb*100).toFixed(2)+'% of '+f(nb)+' benign';
+ $('k4').textContent=(rec(i)*100).toFixed(1)+'%';$('k4s').textContent='average over 7 attack families';
+ const mx=Math.max(...D.tot.slice(0,7));
+ $('bars').innerHTML=D.fams.map((n,j)=>{const c=r[j+1],b=j==7;return `<div class="row${b?' b':''}"><span class="n">${b?'Benign (false)':esc(n)}</span><span class="t"><i style="width:${Math.min(100,c/mx*100)}%"></i></span><span class="c">${f(c)}<small> / ${f(D.tot[j])}</small></span></div>`}).join('');
+ line('ch',D.rows.map(q=>q[8]),i,220,v=>f(v),'var(--bad)');
+ const fo=$('fo').checked,L=D.top.filter(x=>x[1]>=t&&(!fo||x[3]=='Benign')).slice(0,10);
+ $('tb').innerHTML=L.map((x,k)=>`<tr><td>${k+1}</td><td>${x[0]}</td><td>${x[1].toFixed(5)}</td><td>${esc(x[2])}</td><td><span class="tag ${x[3]=='Benign'?'t0':'t1'}">${x[3]=='Benign'?'False alert':'True alert'}</span></td></tr>`).join('')||'<tr><td colspan="5">No alerts above this threshold in the ranked list.</td></tr>';
+}
+sl.oninput=draw;$('rs').onclick=()=>{sl.value=si;draw()};$('fo').addEventListener('input',draw);
+
+/* ---------- per-IP panel (results/per_ip/) ---------- */
+const ROLE={device:'Device',device_mirai_bot:'Mirai-infected device',cloud_server:'Cloud server',attacker:'Attacker'};
+async function loadIP(){
+ const [rows,man]=await Promise.all([getCSV('per_ip/alerts_per_ip.csv'),getJSON('per_ip/run_manifest.json')]);
+ const sim=man.ips_are_simulated===true||rows.some(r=>r.ips_are_simulated==='True');
+ const m=man.metrics_on_stream||{},det=(man.detector||{});
+ $('ipwarn').innerHTML=(sim?'<b>Demo data, not a finding about a real network.</b> The dataset has no IP addresses: the IPs, their roles, who attacks whom and the timestamps are <b>simulated</b>. ':'')
+  +'These alerts come from a <b>different detector, not the HGB</b>: '+esc(det.type||'a benign-baseline envelope')+', IAT excluded, a flow alerts when at least '+esc(det.alert_if_features_outside_ge)+' features fall outside the benign range. '
+  +'It ran on '+f(man.rows_in_stream)+' validation-split flows ('+f(man.reference_benign_rows_removed)+' benign reference rows removed), a stream that is about 98% attacks. '
+  +'Every flow and alert is counted at both its source and destination IP, so the Alerts column adds up to about <b>twice</b> the real '+f(m.alerts)+' alerts; the real false-alert count is <b>'+esc(m.FP)+'</b> (of '+f(m.FP+m.TN)+' benign), not the sum shown. Do not compare these numbers with the HGB panels.'
+  +(man.all_checks_passed?'':' <b class="bad">The notebook\'s own checks did not all pass.</b>');
+ const roles=[...new Set(rows.map(r=>r.role))];
+ $('ipf').innerHTML='<option value="">All roles</option>'+roles.map(k=>`<option value="${esc(k)}">${esc(ROLE[k]||k)}s</option>`).join('');
+ $('ipk').innerHTML=roles.map(k=>{const L=rows.filter(r=>r.role==k);return `<div class="card"><div class="lab">${esc(ROLE[k]||k)}s</div><div class="val">${L.length}</div><small>${f(L.reduce((a,x)=>a+ +x.alerts_total,0))} alerts, ${L.reduce((a,x)=>a+ +x.false_alarms,0)} false</small></div>`}).join('');
+ const mx=Math.max(...rows.map(r=>+r.alerts_total))||1;
+ const draw=()=>{const s=$('ipf').value,L=rows.filter(r=>!s||r.role==s);
+  $('ipt').innerHTML=L.map(x=>`<tr><td>${esc(x.ip)}</td><td>${esc(ROLE[x.role]||x.role)}</td><td><span class="bar" style="width:${Math.max(2,+x.alerts_total/mx*70)}px"></span>${f(+x.alerts_total)}</td><td>${f(+x.alerts_as_src)}</td><td>${f(+x.alerts_as_dst)}</td><td>${f(+x.flows_total)}</td><td>${(+x.alert_rate*100).toFixed(1)}%</td><td class="${+x.false_alarms?'bad':''}">${x.false_alarms}</td><td>${f(+x.missed_attacks)}</td><td>${esc(x.top_alert_family||'-')}</td></tr>`).join('')};
+ $('ipf').addEventListener('input',draw);draw();
+}
+
+/* ---------- edge panel (results/edge/<run>/edge_sim_results.csv) ---------- */
+const PROFILES=['esp32_like','pi_zero2_like','pi3_like','pi4_like','laptop_1thread','laptop_full'];
+let RUNS=[],EDGE_CACHE={};
+async function loadEdge(){
+ RUNS=await (await fetch('/api/runs',{cache:'no-store'})).json();
+ if(!RUNS.length){$('ed').innerHTML='<tr><td colspan="6">No edge run found in results/edge/. Run python edge/edge_sim.py all.</td></tr>';return}
+ const counts=await Promise.all(RUNS.map(async r=>{const rows=await getCSV(r.csv);EDGE_CACHE[r.name]=rows;return new Set(rows.map(x=>x.profile)).size}));
+ const best=counts.indexOf(Math.max(...counts));
+ $('runsel').innerHTML=RUNS.map((r,k)=>`<option value="${esc(r.name)}"${k==best?' selected':''}>${esc(r.name)} (${counts[k]} profiles)</option>`).join('');
+ $('runsel').addEventListener('input',edgeDraw);edgeDraw();
+}
+function edgeDraw(){
+ if(!RUNS.length)return;
+ const run=RUNS.find(r=>r.name==$('runsel').value),rows=EDGE_CACHE[run.name].filter(r=>r.status==='ok');
+ const win=/Windows/i.test(run.machine);
+ $('runinfo').innerHTML='Run <b>'+esc(run.name)+'</b>, finished '+esc(run.finished_at||'?')+' on <b>'+esc(run.machine)+'</b>. Checks: '+(run.overall_pass?'<span class="ok">passed</span>':'<span class="bad">not passed</span>')+' ('+esc(run.n_checks)+' checks, '+esc(run.n_failed)+' failed, '+esc(run.n_warned)+' warnings).';
+ const pick=(p,eng,model,mode)=>rows.find(r=>r.profile==p&&r.engine==eng&&(!model||r.model==model)&&(!mode||r.mode.startsWith(mode)));
+ const profs=PROFILES.filter(p=>rows.some(r=>r.profile==p));
+ const n=(v,d)=>v==null||v===''||isNaN(+v)?'—':(+v).toFixed(d),yes=r=>r?(r.keeps_up==='True'?'yes':'no'):'—';
+ $('ed').innerHTML=profs.map(p=>{const a=pick(p,'c','hgb_selected_200x63_all46'),t=pick(p,'c','hgb_tiny_25x15_all46'),s=pick(p,'sklearn','HistGradientBoosting','per-flow');
+  return `<tr><td>${esc(p.replace('_like','').replace('_',' '))}</td><td>${a?n(a.emulated_device_ms_per_flow,4):'—'}</td><td>${a?n(a.latency_ms_p99,3):'—'}</td><td>${t?n(t.emulated_device_ms_per_flow,4):'—'}</td><td>${s?n(s.emulated_device_ms_per_flow,2):'n/a (C only)'}</td><td>C: ${yes(a)}${s?' / sklearn: '+yes(s):''}</td></tr>`}).join('')||'<tr><td colspan="6">No rows in this run.</td></tr>';
+ $('fig-edge').innerHTML=figHTML('edge/'+run.name+'/edge_sim_summary.png','Edge run summary: '+run.name,'Left: C model time per flow by device profile (log scale). Right: peak RAM of the Python engine. Machine: '+run.machine.split('|')[0]+'. Pi and ESP32 profiles are emulated or estimated.')+((window.SIZEFIG||[]).map(r=>figHTML(r.path,r.title,r.caption)).join(''));
+ $('edgewarn').innerHTML='<b>Read before quoting.</b> Only the laptop rows are measured on a real machine. The Pi rows use <b>assumed</b> 3x / 6x / 10x slowdowns and the ESP32 row is a <b>cycle-model estimate</b>; no Raspberry Pi or ESP32 was used. The "keeps up" flag assumes <b>500 flows/s</b> (an assumption): busy under 95% and p99 latency under 1 s. Time for extracting features from packets is not included.'
+  +(win?' <b>This run was made on Windows, where the CPU-speed throttle does not work reliably, so p99 and "keeps up" for the scikit-learn rows on Pi profiles are not trustworthy; the ms/flow column is still valid.</b>':'');
+}
+
+/* ---------- model comparison (results/v13/primary_validation_headline_metrics.csv) ---------- */
+async function loadModels(){
+ const rows=(await getCSV('v13/primary_validation_headline_metrics.csv')).sort((a,b)=>b.macro_attack_recall-a.macro_attack_recall);
+ $('md').innerHTML=rows.map(m=>`<tr><td>${esc(m.algorithm)}<br><small>${esc(m.candidate)}</small></td><td>${(+m.macro_attack_recall).toFixed(3)}</td><td>${(+m.unweighted_benign_fpr*100).toFixed(2)}%</td><td>${(+m.macro_weighted_average_precision).toFixed(3)}</td></tr>`).join('');
+}
+
+/* ---------- live system strip (/api/health) ---------- */
+async function refreshSystemStatus(){
+ const box=$('system-status');
+ try{
+  const r=await fetch('/api/health',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const s=await r.json(), e=s.edge, esp=s.esp32, p=s.pipeline||{};
+  const edgeState=e.available?(e.overall_pass?(e.warning?'passed with warning':'passed'):'needs attention'):'no run found';
+  const espState=esp.available?(esp.overall_pass?'passed':'needs attention'):'not connected yet';
+  const runState=p.status==='running'?'running':p.status==='failed'?'failed':p.status==='complete_with_warnings'?'complete with warnings':p.status==='complete'?'up to date':'ready';
+  box.innerHTML=`<b>System:</b> ONLINE &nbsp; <b>Pipeline:</b> ${runState} &nbsp; <b>Latest edge run:</b> ${edgeState} &nbsp; <b>Rows:</b> ${e.runs} &nbsp; <b>ESP32:</b> ${espState}${e.warning?'<br><small>'+esc(e.warning)+'</small>':''}`;
+  box.style.borderLeftColor=p.status==='failed'?'var(--bad)':(p.status==='running'||p.status==='complete_with_warnings')?'var(--wn)':'var(--ok)';
+  const selected=(e.latest||[]).find(x=>x.engine==='c'&&x.model==='hgb_selected_200x63_all46');
+  const live=$('live-run');
+  if(selected){
+   const ms=Number(selected.emulated_device_ms_per_flow), p99=Number(selected.latency_ms_p99), ku=selected.keeps_up==='True'||selected.keeps_up==='true';
+   live.innerHTML=`<div class="card"><div class="lab">Latest evaluated profile</div><div class="val" style="font-size:19px">${esc(selected.profile||'—')}</div><small>Selected 200-tree C model</small></div><div class="card"><div class="lab">Model time / flow</div><div class="val">${Number.isFinite(ms)?ms.toFixed(4):'—'} <small>ms</small></div><small>From the last pipeline run (results/edge/latest)</small></div><div class="card"><div class="lab">p99 latency</div><div class="val">${Number.isFinite(p99)?p99.toFixed(3):'—'} <small>ms</small></div><small>99% of sampled flows are faster</small></div><div class="card"><div class="lab">Handles the assumed rate</div><div class="val ${ku?'ok':'bad'}">${ku?'YES':'NO'}</div><small>At the assumed 500 flows/s</small></div>`;
+  }else live.innerHTML='';
+ }catch(err){
+  box.textContent='System connection unavailable. Start the server (python dashboard/dashboard_server.py) and open http://127.0.0.1:8080/ ('+err.message+').';
+  box.style.borderLeftColor='var(--bad)';
+ }
+}
+
+/* ---------- figures (results/dashboard/figures.csv lists them) ---------- */
+function figHTML(path,title,cap){const u=DATA+path;return `<figure><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${esc(title)}" onerror="this.closest('figure').style.display='none'"></a><figcaption><b>${esc(title)}</b>${esc(cap)}</figcaption></figure>`}
+async function loadFigures(){
+ const rows=await getCSV('dashboard/figures.csv');
+ const put=(id,g)=>{$(id).innerHTML=rows.filter(r=>r.group==g).map(r=>figHTML(r.path,r.title,r.caption)).join('')};
+ put('fig-why','why');put('fig-fail','fail');window.SIZEFIG=rows.filter(r=>r.group=='size');
+ if(typeof RUNS!=='undefined'&&RUNS.length)edgeDraw();
+}
+
+/* ---------- limits box (numbers come from the test CSVs) ---------- */
+async function loadLimits(){
+ const [shap,abl,noi,evs,prev]=await Promise.all([getCSV('tests/B_shap_robustness/shap_importance_raw_features.csv'),getCSV('tests/C_iat_lofo_seeds/c1_ablation_summary.csv'),getCSV('tests/C_iat_lofo_seeds/c1_noise_with_and_without_iat.csv'),getCSV('tests/B_shap_robustness/evasion_results.csv'),getCSV('v13/prevalence_evaluation_with_bootstrap_ci.csv')]);
+ const H='HistGradientBoosting',p=(x,d=1)=>(+x*100).toFixed(d)+'%',n3=x=>(+x).toFixed(3);
+ const top=shap.sort((a,b)=>b.mean_abs_combined_shap-a.mean_abs_combined_shap),a46=abl.find(r=>r.model==H&&r.feature_set=='all_46'),aNo=abl.find(r=>r.model==H&&r.feature_set=='no_IAT');
+ const n46=noi.find(r=>r.model==H&&r.feature_set=='all_46'),nNo=noi.find(r=>r.model==H&&r.feature_set=='no_IAT');
+ const ev=(k,al)=>evs.find(r=>r.model==H&&+r.top_k_features_modified==k&&+r.alpha_toward_benign_median==al);
+ const pv=b=>prev.find(r=>r.algorithm==H&&r.attack_weighting=='equal_fine_label_headline'&&+r.benign_prevalence==b);
+ const p99=pv(0.99),p999=pv(0.999);
+ const L=[
+ `<b>One feature carries the model.</b> ${esc(top[0].feature)} alone accounts for ${p(top[0].share_of_total)} of the total SHAP importance (next: ${esc(top[1].feature)}, ${p(top[1].share_of_total)}). The team's runbook calls IAT a probable capture or window artifact (a hypothesis, not proven).`,
+ `<b>Dropping IAT costs accuracy.</b> HGB macro recall falls from ${n3(a46.macro_attack_recall)} to ${n3(aNo.macro_attack_recall)} and the benign false-alarm rate rises from ${p(a46.benign_fpr,2)} to ${p(aNo.benign_fpr,2)} (Test C). The no-IAT model is a post-hoc variant; by protocol the selected model stays HGB with all 46 features.`,
+ `<b>...but IAT makes it fragile.</b> With 5% multiplicative noise the benign false-alarm rate of the all-46 HGB goes from about 1% to ${p(n46.benign_fpr_under_noise,1)}; without IAT it is ${p(nNo.benign_fpr_under_noise,1)} (Test C).`,
+ `<b>An informed attacker can evade it.</b> If the top 5 features are moved halfway to the benign median, macro recall falls from ${n3(ev(5,0).macro_attack_recall)} to ${n3(ev(5,0.5).macro_attack_recall)}; moving the top 10 all the way gives ${n3(ev(10,1).macro_attack_recall)} (Test B; white-box assumption).`,
+ `<b>Real traffic is mostly benign.</b> At 99% benign traffic the HGB's precision is ${n3(p99.precision)} (95% CI ${n3(p99.precision_ci95_low)} to ${n3(p99.precision_ci95_high)}), about ${f(+p99.false_alerts_per_100k_flows)} false alerts per 100,000 flows; at 99.9% benign it is ${n3(p999.precision)}. The 1% false-alarm cap is a rate on benign traffic, not a share of alerts.`,
+ `<b>Data limits.</b> The source split is row-random, so the validation sample is not independent by device or capture session; the sealed reserve comes from the same partition. The per-IP panel is simulated. Edge times for Raspberry Pi and ESP32 are assumptions or estimates, with no feature-extraction time. BruteForce (122 flows) and Web-based (252) are too small for strong claims. The model reads flow statistics, not packet contents. Ethics: every false alert costs an analyst time, which is why the false-alarm rate is capped.`];
+ $('limits').innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
+}
+
+/* ---------- start ---------- */
+(async()=>{
+ refreshSystemStatus();setInterval(refreshSystemStatus,15000);
+ for(const [name,fn] of [['threshold panels',loadAlerts],['per-IP panel',loadIP],['edge panel',loadEdge],['model comparison',loadModels],['figures',loadFigures],['limits box',loadLimits]]){
+  try{await fn()}catch(e){errBox('<b>Could not load the '+name+':</b> '+esc(e.message)+'. Make sure the page is opened through the dashboard server (http://127.0.0.1:8080/), and that the result files exist (for the threshold panels run <code>python dashboard/build_dashboard_data.py</code>).')}
+ }
+ $('srcs').innerHTML='Files read for this view (all under <code>results/</code>): '+[...new Set(used)].map(p=>'<code>'+esc(p)+'</code>').join(', ')+'.'
+  +(D?'<br>Threshold data: scored with <code>models/v13/histgradientboosting.joblib</code> on <code>data/cache/validation_primary.parquet</code> ('+f(D.n)+' flows, sealed reserve not used), threshold '+D.thr.toFixed(6)+' from <code>models/v13/selected_thresholds.json</code>. Build check: '+(D.man.overall_pass?'<span class="ok">passed</span>':'<span class="bad">failed</span>')+' ('+D.man.n_checks+' checks, '+esc(D.man.finished_at)+').':'');
+})();
+</script></body></html>

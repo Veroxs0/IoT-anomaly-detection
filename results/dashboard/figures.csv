@@ -1,0 +1,10 @@
+group,path,title,caption
+why,tests/B_shap_robustness/figures/shap_global_bar_raw_features.png,Which features drive the alerts,Mean absolute SHAP value per feature for the selected HGB (Test B). IAT dominates; see the limits box.
+why,tests/B_shap_robustness/figures/shap_global_beeswarm.png,SHAP beeswarm,Each dot is a flow; position shows whether the feature pushed the score towards attack (right) or benign (left).
+why,tests/B_shap_robustness/figures/shap_waterfall_FP_highest_score.png,"A false alert, explained",The highest-scoring benign flow (a false alert): which feature values pushed it over the threshold.
+why,tests/B_shap_robustness/figures/shap_waterfall_FN_lowest_score.png,"A missed attack, explained",The attack flow with the lowest score (a missed attack): why the model saw it as benign.
+why,tests/B_shap_robustness/figures/shap_waterfall_TP_near_threshold.png,A borderline true alert,An attack scored just above the threshold: the kind of alert that flips first if the threshold moves.
+fail,tests/B_shap_robustness/figures/robustness_curves.png,Missing values and noise (5 seeds),Macro attack recall and benign false-positive rate at the frozen thresholds as cells are blanked or noise is added (Test B).
+fail,tests/B_shap_robustness/figures/evasion_curves.png,Evasion: an attacker hides the top features,"Macro attack recall as the 3, 5 or 10 most important features are moved towards the benign median (alpha = 1 is the benign median). White-box assumption: the attacker knows which features matter (Test B)."
+fail,tests/C_iat_lofo_seeds/c_ablation_noise_lofo.png,"Without IAT, and unseen attack families",Left: recall with and without IAT. Middle: benign false-positive rate under 5% noise. Right: HGB detection of an attack family it never saw in training (Test C).
+size,tests/D_edge/d_size_speed_accuracy.png,Model size and speed against accuracy,"Smaller HGB and RF variants: recall against serialized size (left) and time per flow, one thread (right) (Test D). Speeds are from the machine that ran the test."

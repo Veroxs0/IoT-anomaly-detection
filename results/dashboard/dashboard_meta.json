@@ -1,0 +1,21 @@
+{
+  "model": "HistGradientBoosting",
+  "candidate": "HistGradientBoosting | lr=0.05 leaves=63",
+  "threshold": 0.6609733700752258,
+  "threshold_source": "models/v13/selected_thresholds.json (calibrated on TEST at 1% benign false-alarm rate)",
+  "sample": "data/cache/validation_primary.parquet (PRIMARY validation sample; the sealed reserve is not used)",
+  "n_flows": 26482,
+  "n_benign": 10390,
+  "n_attack": 16092,
+  "confusion_at_selected_threshold": {
+    "TN": 10287,
+    "FP": 103,
+    "FN": 780,
+    "TP": 15312
+  },
+  "alerts_at_selected_threshold": 15415,
+  "family_average_attack_recall_at_selected_threshold": 0.8767,
+  "flow_weighted_attack_recall_at_selected_threshold": 0.9515,
+  "sklearn": "1.6.1",
+  "generated_by": "dashboard/build_dashboard_data.py"
+}

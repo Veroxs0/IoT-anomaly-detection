@@ -1,0 +1,11 @@
+algorithm,hash_grouped_cv_ap,random_cv_ap,kmeans_grouped_cv_ap,ap_drop_random_to_hash,ap_drop_hash_to_kmeans
+HistGradientBoosting,0.9930753997421561,,,,
+LightGBM,0.9930446947921706,,,,
+Random Forest,0.9917582633204939,,,,
+Extra Trees,0.986993979439787,,,,
+MLPClassifier,0.9729452690517084,,,,
+Logistic Regression,0.952531947678013,,,,
+Isolation Forest,0.9214897471659937,,,,
+MLP Autoencoder,0.8816718583022188,,,,
+anomaly,0.8815169519094957,,,,
+Hybrid,0.9930197718446419,,,,

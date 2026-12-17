@@ -1,0 +1,11 @@
+algorithm,candidate,benchmark_rows,median_total_ms,median_ms_per_record,serialized_model_size_mb,model_file
+Logistic Regression,Logistic Regression | C=1.0,500,1.9013659998563526,0.003802731999712705,0.0026416778564453125,logistic_regression.joblib
+MLPClassifier,"MLPClassifier | hidden=(128, 64)",500,3.1183490000330494,0.006236698000066099,0.15012645721435547,mlpclassifier.joblib
+MLP Autoencoder,MLP Autoencoder | alpha=0.001,500,3.5818310002468934,0.007163662000493787,0.07924652099609375,mlp_autoencoder.joblib
+LightGBM,LightGBM | leaves=63,500,11.152935000154685,0.02230587000030937,0.8788795471191406,lightgbm.joblib
+Isolation Forest,Isolation Forest | max_samples=4096,500,14.973228000144445,0.02994645600028889,1.7241554260253906,isolation_forest.joblib
+HistGradientBoosting,HistGradientBoosting | lr=0.05 leaves=63,500,15.987049000159459,0.03197409800031892,0.6043767929077148,histgradientboosting.joblib
+Hybrid,Hybrid | weight=0.9,500,31.10268599994015,0.0622053719998803,2.3320016860961914,hybrid.joblib
+Random Forest,Random Forest | depth=22,500,37.90227799981949,0.07580455599963898,4.469861030578613,random_forest.joblib
+Extra Trees,Extra Trees | depth=22,500,46.45987300000343,0.09291974600000685,9.976341247558594,extra_trees.joblib
+anomaly,One-Class SVM | nu=0.05,500,48.23574700003519,0.09647149400007038,0.10708808898925781,anomaly.joblib

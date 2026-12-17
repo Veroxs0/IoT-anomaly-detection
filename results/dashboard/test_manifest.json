@@ -1,0 +1,98 @@
+{
+  "test_id": "dashboard_data_build",
+  "finished_at": "2026-12-17 07:51:23",
+  "runtime_minutes": 0.24,
+  "overall_pass": true,
+  "n_checks": 11,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "scikit_learn_is_1.6.1",
+      "passed": true,
+      "severity": "fail",
+      "detail": "1.6.1"
+    },
+    {
+      "name": "sample_row_count_26482",
+      "passed": true,
+      "severity": "fail",
+      "detail": "26482 rows from validation_primary.parquet"
+    },
+    {
+      "name": "sample_has_all_46_features_and_labels",
+      "passed": true,
+      "severity": "fail",
+      "detail": "46 feature columns"
+    },
+    {
+      "name": "family_counts_match_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "{\"Benign\": 10390, \"DDoS\": 7233, \"DoS\": 2700, \"Recon\": 2410, \"Mirai\": 2025, \"Spoofing\": 1350, \"Web-based\": 252, \"BruteForce\": 122}"
+    },
+    {
+      "name": "model_is_histgradientboosting",
+      "passed": true,
+      "severity": "fail",
+      "detail": "HistGradientBoosting / HistGradientBoosting | lr=0.05 leaves=63"
+    },
+    {
+      "name": "scores_finite_and_in_0_1",
+      "passed": true,
+      "severity": "fail",
+      "detail": "min 0.000080 max 0.999962"
+    },
+    {
+      "name": "confusion_matrix_reproduces_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": "{\"TN\": 10287, \"FP\": 103, \"FN\": 780, \"TP\": 15312}"
+    },
+    {
+      "name": "sweep_contains_selected_threshold",
+      "passed": true,
+      "severity": "fail",
+      "detail": "191 thresholds"
+    },
+    {
+      "name": "sweep_row_matches_confusion",
+      "passed": true,
+      "severity": "fail",
+      "detail": "alerts 15415"
+    },
+    {
+      "name": "top_alerts_has_170_rows",
+      "passed": true,
+      "severity": "fail",
+      "detail": "170 rows"
+    },
+    {
+      "name": "all_listed_figures_exist",
+      "passed": true,
+      "severity": "fail",
+      "detail": "9 figures"
+    }
+  ],
+  "info": {
+    "model": "HistGradientBoosting",
+    "candidate": "HistGradientBoosting | lr=0.05 leaves=63",
+    "threshold": 0.6609733700752258,
+    "threshold_source": "models/v13/selected_thresholds.json (calibrated on TEST at 1% benign false-alarm rate)",
+    "sample": "data/cache/validation_primary.parquet (PRIMARY validation sample; the sealed reserve is not used)",
+    "n_flows": 26482,
+    "n_benign": 10390,
+    "n_attack": 16092,
+    "confusion_at_selected_threshold": {
+      "TN": 10287,
+      "FP": 103,
+      "FN": 780,
+      "TP": 15312
+    },
+    "alerts_at_selected_threshold": 15415,
+    "family_average_attack_recall_at_selected_threshold": 0.8767,
+    "flow_weighted_attack_recall_at_selected_threshold": 0.9515,
+    "sklearn": "1.6.1",
+    "generated_by": "dashboard/build_dashboard_data.py"
+  }
+}

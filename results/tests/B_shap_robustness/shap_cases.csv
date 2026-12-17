@@ -1,0 +1,8 @@
+case,row,fine_label,family,actual,predicted,attack_probability,threshold
+FP_highest_score,20308,BenignTraffic,Benign,BENIGN,ATTACK,0.9984667301177979,0.6609733700752258
+FP_typical_score,15305,BenignTraffic,Benign,BENIGN,ATTACK,0.8200555443763733,0.6609733700752258
+FN_lowest_score,12077,Recon-PortScan,Recon,ATTACK,BENIGN,0.003084910800680518,0.6609733700752258
+FN_most_missed_family_Recon_closest_to_threshold,7201,Recon-OSScan,Recon,ATTACK,BENIGN,0.6591513752937317,0.6609733700752258
+TP_near_threshold,10449,DNS_Spoofing,Spoofing,ATTACK,ATTACK,0.6609820127487183,0.6609733700752258
+TN_near_threshold,8961,BenignTraffic,Benign,BENIGN,BENIGN,0.6587428450584412,0.6609733700752258
+Mirai_TP_highest_score,14452,Mirai-greeth_flood,Mirai,ATTACK,ATTACK,0.9998506307601929,0.6609733700752258

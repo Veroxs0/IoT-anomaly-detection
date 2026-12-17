@@ -1,0 +1,80 @@
+{
+  "test_id": "D_edge",
+  "finished_at": "2026-12-12 13:39:26",
+  "runtime_minutes": 1.25,
+  "overall_pass": true,
+  "n_checks": 9,
+  "n_failed": 0,
+  "n_warned": 0,
+  "checks": [
+    {
+      "name": "frozen_recall_matches_v13",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "all_benchmarks_finite",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "frozen_hgb_compressed_size_matches_v13_report_0.6MB",
+      "passed": true,
+      "severity": "fail",
+      "detail": "compressed 0.619 MB (V13 report: 0.604); uncompressed 1.490 MB"
+    },
+    {
+      "name": "refit_full_hgb_matches_frozen_recall",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0.9054"
+    },
+    {
+      "name": "figure_written",
+      "passed": true,
+      "severity": "fail",
+      "detail": ""
+    },
+    {
+      "name": "c_export_parity_hgb_selected_200x63_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max raw diff 6.90e-06; alert agreement 1.00000; 25000 nodes"
+    },
+    {
+      "name": "c_export_parity_hgb_small_50x31_noIAT",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max raw diff 1.44e-06; alert agreement 1.00000; 3050 nodes"
+    },
+    {
+      "name": "c_export_parity_hgb_tiny_25x15_all46",
+      "passed": true,
+      "severity": "fail",
+      "detail": "max raw diff 1.04e-06; alert agreement 1.00000; 725 nodes"
+    },
+    {
+      "name": "selected_hgb_fits_esp32_flash",
+      "passed": true,
+      "severity": "fail",
+      "detail": "220 KB of ~1200 KB"
+    }
+  ],
+  "info": {
+    "machine": {
+      "python": "3.13.18",
+      "cpu_count": 2,
+      "ram_gb": 7.8,
+      "processor": "x86_64"
+    },
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "assumption_note": "Pi-class rows multiply this machine's time by 3/6/10x. This is an assumption, not a measurement; replace with a real Pi measurement if one becomes available.",
+    "esp32_note": "Flash and RAM figures follow from the generated C arrays; ESP32 speed is an ESTIMATE (60-150 cycles per tree node at 240 MHz). Flash a timing sketch to replace it with a measurement.",
+    "selected_hgb_esp32_estimate_ms_per_flow": [
+      0.287,
+      0.718
+    ]
+  }
+}

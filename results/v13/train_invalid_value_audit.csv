@@ -1,0 +1,47 @@
+partition_role,feature,rows_emitted_after_filter_and_shuffle,nan_or_parse_invalid,inf,float32_overflow,invalid_feature_cells_percent_of_valid_label_cells,all_features_invalid_rows_dropped
+canonical_train,flow_duration,1000000,0,0,0,0.0,0
+canonical_train,Header_Length,1000000,0,0,0,0.0,0
+canonical_train,Protocol Type,1000000,0,0,0,0.0,0
+canonical_train,Duration,1000000,0,0,0,0.0,0
+canonical_train,Rate,1000000,0,0,0,0.0,0
+canonical_train,Srate,1000000,0,0,0,0.0,0
+canonical_train,Drate,1000000,0,0,0,0.0,0
+canonical_train,fin_flag_number,1000000,0,0,0,0.0,0
+canonical_train,syn_flag_number,1000000,0,0,0,0.0,0
+canonical_train,rst_flag_number,1000000,0,0,0,0.0,0
+canonical_train,psh_flag_number,1000000,0,0,0,0.0,0
+canonical_train,ack_flag_number,1000000,0,0,0,0.0,0
+canonical_train,ece_flag_number,1000000,0,0,0,0.0,0
+canonical_train,cwr_flag_number,1000000,0,0,0,0.0,0
+canonical_train,ack_count,1000000,0,0,0,0.0,0
+canonical_train,syn_count,1000000,0,0,0,0.0,0
+canonical_train,fin_count,1000000,0,0,0,0.0,0
+canonical_train,urg_count,1000000,0,0,0,0.0,0
+canonical_train,rst_count,1000000,0,0,0,0.0,0
+canonical_train,HTTP,1000000,0,0,0,0.0,0
+canonical_train,HTTPS,1000000,0,0,0,0.0,0
+canonical_train,DNS,1000000,0,0,0,0.0,0
+canonical_train,Telnet,1000000,0,0,0,0.0,0
+canonical_train,SMTP,1000000,0,0,0,0.0,0
+canonical_train,SSH,1000000,0,0,0,0.0,0
+canonical_train,IRC,1000000,0,0,0,0.0,0
+canonical_train,TCP,1000000,0,0,0,0.0,0
+canonical_train,UDP,1000000,0,0,0,0.0,0
+canonical_train,DHCP,1000000,0,0,0,0.0,0
+canonical_train,ARP,1000000,0,0,0,0.0,0
+canonical_train,ICMP,1000000,0,0,0,0.0,0
+canonical_train,IPv,1000000,0,0,0,0.0,0
+canonical_train,LLC,1000000,0,0,0,0.0,0
+canonical_train,Tot sum,1000000,0,0,0,0.0,0
+canonical_train,Min,1000000,0,0,0,0.0,0
+canonical_train,Max,1000000,0,0,0,0.0,0
+canonical_train,AVG,1000000,0,0,0,0.0,0
+canonical_train,Std,1000000,0,0,0,0.0,0
+canonical_train,Tot size,1000000,0,0,0,0.0,0
+canonical_train,IAT,1000000,0,0,0,0.0,0
+canonical_train,Number,1000000,0,0,0,0.0,0
+canonical_train,Magnitue,1000000,0,0,0,0.0,0
+canonical_train,Radius,1000000,0,0,0,0.0,0
+canonical_train,Covariance,1000000,0,0,0,0.0,0
+canonical_train,Variance,1000000,0,0,0,0.0,0
+canonical_train,Weight,1000000,0,0,0,0.0,0

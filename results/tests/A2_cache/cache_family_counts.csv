@@ -1,0 +1,9 @@
+attack_family,train_pool,train_balanced,test_cal,val_primary
+Benign,25000,25000,14764,10390
+BruteForce,297,297,181,122
+DDoS,13156,13156,9725,7233
+DoS,4800,4800,3600,2700
+Recon,4524,4524,3249,2410
+Spoofing,2400,2400,1800,1350
+Web-based,516,516,324,252
+Mirai,0,0,0,2025
