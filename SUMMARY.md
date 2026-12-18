@@ -24,7 +24,6 @@ notebooks/v13 (Phase 1) ──► produced models/v13 + results/v13 (the frozen 
 | `data/` | Data files: the 4 cached samples and the 3,000-flow edge test set. The raw dataset itself is not stored (it is streamed from Hugging Face). | See `data/SUMMARY.md`. |
 | `models/` | The 10 frozen V13 models and their thresholds. | See `models/SUMMARY.md`. |
 | `notebooks/` | Phase 1 notebooks (V13, V15) and the Phase 2 test notebooks A to D. | See `notebooks/SUMMARY.md`. |
-| `tooling/` | The code that builds and runs the test notebooks. Developer use. | See `tooling/SUMMARY.md`. |
 | `edge/` | The edge-device simulator, C export of the model, ESP32 sketches. | See `edge/SUMMARY.md`. |
 | `dashboard/` | Local dashboard: server, pipeline runner, page. | See `dashboard/SUMMARY.md`. |
 | `results/` | Everything the models, tests and simulator produced. | See `results/SUMMARY.md`. |

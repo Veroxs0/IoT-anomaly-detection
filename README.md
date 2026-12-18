@@ -37,7 +37,6 @@ Everything the project has, grouped by kind. **Every folder has a `SUMMARY.md`**
 | `data/` | `cache/` (4 parquet samples) and `edge_testset/` (3,000-flow stream). The raw dataset is streamed from Hugging Face and the sealed reserve is kept outside the repo |
 | `models/v13/` | The 10 frozen V13 models, thresholds, run metadata |
 | `notebooks/` | `v13/` (Phase 1) and `tests/` (Tests A to D) |
-| `tooling/` | Builders and runners for the test notebooks (developer use) |
 | `edge/` | Edge simulator, C export of the model, ESP32 sketches |
 | `dashboard/` | Local server, pipeline runner and the dashboard page |
 | `results/` | `v13/` tables and report, `tests/` A to D outputs, `edge/` simulator runs |
@@ -114,7 +113,7 @@ python edge/esp32/esp32_collect.py --port COM5 --label "ESP32-WROOM, USB powered
 Full steps and fixes for upload problems: `edge/esp32/SUMMARY.md` and `docs/EDGE_SIM_GUIDE.md`, section 6. The sketches have only been compiled on a PC with a stand-in for the Arduino functions, **not** with the real ESP32 toolchain.
 
 ### 5.5 Tests A to D (Colab)
-Open `notebooks/tests/`, upload a notebook to Colab, Runtime, Run all. Needs the V13 zip (zip `models/v13/` with the V13 tables) and, for B, C and D, the cache (`data/cache/`, or the Drive folder `p7_v16_cache`). Details and the offline route: `notebooks/tests/SUMMARY.md` and `tooling/SUMMARY.md`. Results are already in `results/tests/`, so re-running is only needed if something changes.
+Open `notebooks/tests/`, upload a notebook to Colab, Runtime, Run all. Needs the V13 zip (zip `models/v13/` with the V13 tables) and, for B, C and D, the cache (`data/cache/`, or the Drive folder `p7_v16_cache`). Details and the offline route: `notebooks/tests/SUMMARY.md`. Results are already in `results/tests/`, so re-running is only needed if something changes.
 
 ### 5.6 How to know a run worked
 Open the run's `test_manifest.json` first and look for `"overall_pass": true`. For the edge simulator that is `results/edge/latest/test_manifest.json`.
@@ -141,7 +140,7 @@ Use these words in the report, and no stronger.
 3. **The threshold panels are computed offline, once.** They are not scored in the browser: `dashboard/build_dashboard_data.py` scores the 26,482-row primary validation set (sealed reserve excluded) and writes `results/dashboard/*.csv`; the page only reads CSVs. Re-run the build if the model or sample changes. The threshold slider is for explanation: never choose a threshold with it.
 4. **Three recall numbers exist; always say which.** HGB 0.905 (macro over fine labels, the V13 headline); 87.7% (average of seven families at the selected threshold, shown on the dashboard card); 95.2% (flow-weighted, 15,312 of 16,092 attack flows).
 5. **`dashboard_server.py` also forgives failed CPU-share checks on Windows.** This overlaps with the change in `edge/edge_sim.py`; keep one of the two.
-6. **The per-IP stream may overlap the sealed reserve (not measured).** The per-IP notebook streamed 50,000 validation rows; the sealed reserve is a 25% sample of the same partition. An estimate from the V13 scan counts says roughly 650 to 750 sealed rows (about 1.5%) may be in the stream, about 90 of them in the benign rows that set the per-IP detector's baseline. The V13 models never scored them, so the V13 numbers stand, but the reserve is then not untouched by that detector. Measure it with `tooling/check_per_ip_sealed_overlap.py` (needs the real sealed file from your Colab run) and say which it is if asked.
+6. **The per-IP stream may overlap the sealed reserve (not measured).** The per-IP notebook streamed 50,000 validation rows; the sealed reserve is a 25% sample of the same partition. An estimate from the V13 scan counts says roughly 650 to 750 sealed rows (about 1.5%) may be in the stream, about 90 of them in the benign rows that set the per-IP detector's baseline. The V13 models never scored them, so the V13 numbers stand, but the reserve is then not untouched by that detector. Keep this overlap as an estimate until the real sealed file can be checked.
 7. **The no-IAT model is a post-hoc variant.** Present V13 HGB as the protocol result and no-IAT as a robustness improvement, never as the original selection.
 8. **IAT dependence is a real weakness.** 5% noise on one feature pushes the benign false-alarm rate to about 50%. IAT clusters at about 8.3e7 and 1.67e8, which looks like a capture artefact (a hypothesis, not proven).
 9. **The unseen-attack evidence is thin.** BruteForce (122 rows) and Web-based (252 rows) are too small to headline; use Recon, with Spoofing second. DDoS and DoS look "found" only because a sibling flood family stays in training.
@@ -182,7 +181,6 @@ docs/        team/ handoff/ brief/ spreadsheets/  EDGE_SIM_GUIDE.md  REORGANIZAT
 data/        cache/ (4 parquet)   edge_testset/ (3,000 flows)
 models/v13/  10 .joblib + thresholds + metadata
 notebooks/   v13/ (3)   tests/ (A, A2, B, C, D)
-tooling/     builders and runners for the test notebooks
 edge/        edge_sim.py  sk_compat.py  c_export/  esp32/  tools/
 dashboard/   dashboard_server.py  dashboard_pipeline.py  P7 IoT Alert Dashboard.html
 results/     v13/   tests/ (A_smoke A2_cache B_shap_robustness C_iat_lofo_seeds D_edge)   edge/ (latest, cloud_vm_full_run_12dec, windows_selftest_15dec)
